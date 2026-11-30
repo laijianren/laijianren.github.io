@@ -1,16 +1,17 @@
 # 全球植物病蟲害週報（Lai 另一個專案）最新一期重點，每期更新這裡即可
 url: https://claude.ai/artifact/F4giETFJzRxQeqP952t59R
-issue: 第 7 期
-date: 2026/11/23
+issue: 第 8 期
+date: 2026/11/30
 items:
-  - region: 日本
-    title: 青森縣首見蚜蟲傳播的瓜類蚜傳黃化病毒（CABYV），洋香瓜葉黃乍看像缺肥
-  - region: 日本
-    title: 北海道 19 團體要求美國生鮮馬鈴薯須萬全防疫，嚴防白色金線蟲
-    sci: Globodera pallida
-  - region: 西班牙
-    title: 小刺薊馬四季讓阿美利亞少收 36 萬公噸甜椒，擬 2027 夏季停種
-    sci: Thrips parvispinus
-  - region: 摩洛哥
-    title: 番茄褐色皺果病毒讓番茄重鎮面積減半，部長警告恐淪進口國
+  - region: 南韓
+    title: 番茄褐色皺果病毒擴及 162 戶，警報升至「警戒」並加碼補償
     sci: Tobamovirus fructirugosum
+  - region: 臺灣
+    title: 高雄大寮紅豆田薊馬肆虐，開花不結莢、收成剩三分之一
+    sci: Megalurothrips usitatus
+  - region: 南非
+    title: 夏威夷豆氈介殼蟲擴及近半果園，首度越界進入林波波省
+    sci: Acanthococcus ironsidei
+  - region: 澳洲
+    title: 雪梨 Auburn 發現第二個紅火蟻巢，落在既有管制區外
+    sci: Solenopsis invicta

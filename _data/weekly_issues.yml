@@ -1,6 +1,104 @@
 # 全球植物病蟲害週報各期重點（新到舊），由 _tools/weekly_sync.py 產生。全文在 url 的週報頁，網址加 #期別 id 可直接開該期
 url: https://claude.ai/artifact/F4giETFJzRxQeqP952t59R
 issues:
+- issue: 第 8 期
+  date: 2026/11/30
+  id: i2026-11-30
+  highlights:
+  - 高雄大寮紅豆田遭豆花薊馬危害，花開了卻結不了莢，每分地收成由約 300 臺斤掉到約 100 臺斤；藍色黏紙監測、清除野生寄主與輪替用藥是防治重點。
+  - 柑橘黃脈清化病毒一年多來擴及西班牙五個自治區，甜橙常不顯症卻帶毒；西班牙 11 月 27 日通過全國行動計畫，陽性苗木撤銷植物護照、修剪工具須消毒。
+  - 歐盟以甲狀腺內分泌干擾為由，不再延續殺蟲劑布芬淨的登記，2027 年 6 月前各國須撤銷產品許可；這款藥在臺灣也登記用於褐飛蝨、粉蝨與介殼蟲。
+  items:
+  - 'no': 1
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 南韓
+    title: 休耕一季、補償先付：南韓番茄褐色皺果病毒不到一個月擴及 7 個廣域市道 162 戶，全北占六成，危機警報升至「警戒」，加碼損失補償，拒絕監測的農家恐被減額（追蹤）
+    sci: Tobamovirus fructirugosum
+    img: /assets/weekly/2026-11-30/01.webp
+    still: /assets/weekly/2026-11-30/01.jpg
+  - 'no': 2
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 花一朵朵開了，豆莢卻結不起來：高雄大寮紅豆田薊馬肆虐，每分地收成由約 300 臺斤掉到約 100 臺斤，立委會勘要求農業部一週內研議現金救助，高雄場加派專家輔導
+    sci: Megalurothrips usitatus
+    img: /assets/weekly/2026-11-30/02.webp
+    still: /assets/weekly/2026-11-30/02.jpg
+  - 'no': 3
+    cat: 病蟲害疫情
+    cont:
+    - 非洲
+    region: 南非
+    title: 像口蹄疫一樣燒進果園：南非夏威夷豆氈介殼蟲九年間擴及約 3.4 萬公頃、近全國一半果園，11 月首度確認越界進入林波波省，部分樹冠損失逾八成，政府籌組指導委員會加速登記藥劑與天敵
+    sci: Acanthococcus ironsidei
+    img: /assets/weekly/2026-11-30/03.webp
+    still: /assets/weekly/2026-11-30/03.jpg
+  - 'no': 4
+    cat: 病蟲害疫情
+    cont:
+    - 大洋洲
+    region: 澳洲
+    title: 工業區裡可能已住了一年的蟻巢：雪梨 Auburn 發現第二個紅火蟻巢，距 Enfield 物流中心逾 6 公里、落在既有管制區外，專家擔心蟻后早已飛出，偵測犬與基因比對追查來源
+    sci: Solenopsis invicta
+    img: /assets/weekly/2026-11-30/04.webp
+    still: /assets/weekly/2026-11-30/04.jpg
+  - 'no': 5
+    cat: 病蟲害疫情
+    cont:
+    - 歐洲
+    region: 西班牙
+    title: 葉脈褪成一道道黃線，甜橙卻默默帶毒：柑橘黃脈清化病毒一年多來擴及西班牙五個自治區，國家植物檢疫委員會 11 月 27 日通過全國行動計畫，陽性苗木撤銷植物護照、修剪工具須消毒
+    sci: Potexvirus citriflavivenae
+    img: /assets/weekly/2026-11-30/05.webp
+    still: /assets/weekly/2026-11-30/05.jpg
+  - 'no': 6
+    cat: 檢疫與政策
+    cont:
+    - 美洲
+    region: 阿根廷
+    title: 心葉垂下時，樹幹早已被蛀空：紅棕象鼻蟲越過烏拉圭河登上阿根廷本土，國家公園管理局公告第 453/2026 號決議行動計畫，在入侵前替亞泰椰子林等原生棕櫚設下防線
+    sci: Rhynchophorus ferrugineus
+    img: /assets/weekly/2026-11-30/06.webp
+    still: /assets/weekly/2026-11-30/06.jpg
+  - 'no': 7
+    cat: 檢疫與政策
+    cont:
+    - 美洲
+    region: 巴西
+    title: 「非疫區」只當了八個月：巴西公告第 1.713 號令，亞馬遜河畔的奧里希米納重回楊桃果實蠅檢疫區，帕拉州另 5 個市鎮維持根除認定，北部四州緊急狀態已延到 2027 年
+    sci: Bactrocera carambolae
+    img: /assets/weekly/2026-11-30/07.webp
+    still: /assets/weekly/2026-11-30/07.jpg
+  - 'no': 8
+    cat: 農藥與防治資材
+    cont:
+    - 歐洲
+    region: 歐盟
+    title: 讓若蟲蛻不了皮的藥，自己過不了關：歐盟以「甲狀腺內分泌干擾物」為由不再延續殺蟲劑布芬淨的登記，2027 年 6 月前各國須撤銷產品許可，臺灣登記用於褐飛蝨、粉蝨與介殼蟲的老牌藥劑同時面臨抗藥性考驗
+    sci: Nilaparvata lugens
+    img: /assets/weekly/2026-11-30/08.webp
+    still: /assets/weekly/2026-11-30/08.jpg
+  - 'no': 9
+    cat: 研究進展
+    cont:
+    - 歐洲
+    region: 英國
+    title: 蚜蟲不想停、吸不久，病毒也長不起來：英國研究拆解抗黃矮病大麥 SY Kestrel 的三層防線，帶野生球莖大麥 Ryd4Hb 片段的品種讓蚜蟲落腳減少七成五以上
+    sci: Rhopalosiphum padi
+    img: /assets/weekly/2026-11-30/09.webp
+    still: /assets/weekly/2026-11-30/09.jpg
+  - 'no': 10
+    cat: 研究進展
+    cont:
+    - 亞洲
+    region: 日本
+    title: 讓白粉菌的孢子飛不出去：日本近畿大學試驗本土白粉寄生菌 Ampelomyces Xs-q，噴在草莓白粉病菌落上 8 到 12 天內產孢構造全面崩塌、收集不到任何孢子，為抗藥性白粉病提供生物防治新選項
+    sci: Ampelomyces sp. × Podosphaera fragariae
+    img: /assets/weekly/2026-11-30/10.webp
+    still: /assets/weekly/2026-11-30/10.jpg
 - issue: 第 7 期
   date: 2026/11/23
   id: i2026-11-23
