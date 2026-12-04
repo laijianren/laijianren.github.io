@@ -10,6 +10,12 @@ description: 每週整理全球植物病蟲害疫情、檢疫政策與用藥新�
   <p class="wk-intro">每週一整理全球植物病蟲害疫情、檢疫政策與用藥新聞，臺灣與東亞優先。點選任一則，可到週報閱讀背景、事件經過、因應方式與參考文獻。</p>
 </header>
 
+<a class="at-banner" href="{{ '/weekly/atlas/' | relative_url }}">
+  <b>病蟲害互動圖鑑</b>
+  <span>每張週報插圖都能玩：點標示認識病蟲害、「找找看」考眼力、再做小測驗。共 {{ site.data.atlas.items | size }} 張。</span>
+  <em>開始玩 →</em>
+</a>
+
 <div class="wk-filter" role="group" aria-label="依地區篩選">
   <span class="wk-filter-l">地區</span>
   {%- assign conts = '臺灣,亞洲,歐洲,美洲,大洋洲,非洲' | split: ',' %}
