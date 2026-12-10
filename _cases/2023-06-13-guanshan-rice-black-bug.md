@@ -17,7 +17,7 @@ published: false   # 等 Lai 看過草圖再公開
 
 <div class="photo-grid">
 <figure class="photo"><img src="/assets/cases/2023-06-13-guanshan-rice/02.jpg" srcset="/assets/thumbs/cases/2023-06-13-guanshan-rice/02.webp 640w, /assets/cases/2023-06-13-guanshan-rice/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="稻莖上的黑椿象"><figcaption>稻莖上的黑椿象</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2023-06-13-guanshan-rice/05.jpg" srcset="/assets/thumbs/cases/2023-06-13-guanshan-rice/05.webp 640w, /assets/cases/2023-06-13-guanshan-rice/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="水稻黑椿象成蟲"><figcaption>水稻黑椿象成蟲</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2023-06-13-guanshan-rice/05.jpg" srcset="/assets/thumbs/cases/2023-06-13-guanshan-rice/05.webp 640w, /assets/cases/2023-06-13-guanshan-rice/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="水稻黑椿象被黑僵菌感染"><figcaption>水稻黑椿象被黑僵菌感染</figcaption></figure>
 </div>
 
 稻株上有褐色的刺吸狀小斑點，並找到水稻黑椿象。
