@@ -21,3 +21,28 @@
   title: 百香果蟲害核准用藥
   image: passionfruit-pest.jpg
   updated: 2026-04
+
+- crop: 木瓜
+  title: 木瓜病害推薦用藥
+  image: papaya-disease.jpg
+  updated: 2025-02
+
+- crop: 木瓜
+  title: 木瓜蟲害推薦用藥
+  image: papaya-pest.jpg
+  updated: 2025-02
+
+- crop: 蓮霧
+  title: 蓮霧病害推薦用藥
+  image: waxapple-disease.jpg
+  updated: 2025-02
+
+- crop: 蓮霧
+  title: 蓮霧蟲害推薦用藥
+  image: waxapple-pest.jpg
+  updated: 2025-02
+
+- crop: 文旦
+  title: 文旦病害核准用藥
+  image: pomelo-disease.jpg
+  updated: 2025-01
