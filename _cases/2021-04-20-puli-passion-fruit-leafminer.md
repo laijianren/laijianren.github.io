@@ -17,7 +17,7 @@ published: false   # 等 Lai 看過草圖再公開
 
 <div class="photo-grid">
 <figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/02.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/02.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="熱潛蠅幼蟲在葉片上取食，留下隧道狀鑽食痕跡"><figcaption>熱潛蠅幼蟲在葉片上取食，留下隧道狀鑽食痕跡</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/03.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/03.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/03.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="以放大鏡檢查果實表面的蛀食痕跡"><figcaption>以放大鏡檢查果實表面的蛀食痕跡</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/03.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/03.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/03.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="熱潛蠅於果實上的鑽食痕跡"><figcaption>熱潛蠅於果實上的鑽食痕跡</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/04.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/04.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/04.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="炭疽病"><figcaption>葉片同心輪紋病斑，外圍有黃暈：炭疽病</figcaption></figure>
 </div>
 
