@@ -25,7 +25,7 @@ published: false   # 等 Lai 看過草圖再公開
 <div class="photo-grid">
 <figure class="photo"><img src="/assets/cases/2023-05-19-wufeng-rice/03.jpg" srcset="/assets/thumbs/cases/2023-05-19-wufeng-rice/03.webp 640w, /assets/cases/2023-05-19-wufeng-rice/03.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="B 田田間"><figcaption>B 田田間</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2023-05-19-wufeng-rice/04.jpg" srcset="/assets/thumbs/cases/2023-05-19-wufeng-rice/04.webp 640w, /assets/cases/2023-05-19-wufeng-rice/04.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="穗稻熱病"><figcaption>穗稻熱病</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2023-05-19-wufeng-rice/05.jpg" srcset="/assets/thumbs/cases/2023-05-19-wufeng-rice/05.webp 640w, /assets/cases/2023-05-19-wufeng-rice/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉片上的紡錘狀病斑"><figcaption>葉片上的紡錘狀病斑</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2023-05-19-wufeng-rice/05.jpg" srcset="/assets/thumbs/cases/2023-05-19-wufeng-rice/05.webp 640w, /assets/cases/2023-05-19-wufeng-rice/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉片上的紡錘狀病斑為稻熱病病徵"><figcaption>葉片上的紡錘狀病斑為稻熱病病徵</figcaption></figure>
 </div>
 
 零星葉片出現紡錘狀病斑，部分稻穗有黑化和褐化。
