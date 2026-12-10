@@ -6,7 +6,6 @@ location: 雲林縣林內鄉
 diagnosis: 二點葉蟎（<i>Tetranychus urticae</i>）、木瓜褐斑病、木瓜秀粉介殼蟲（<i>Paracoccus marginatus</i>）
 cover: /assets/cases/2021-04-28-linnei-papaya/09.jpg
 cover_caption: 果實表面的木瓜秀粉介殼蟲
-published: false   # 等 Lai 看過草圖再公開
 ---
 
 <figure class="photo wide"><img src="/assets/cases/2021-04-28-linnei-papaya/01.jpg" srcset="/assets/thumbs/cases/2021-04-28-linnei-papaya/01.webp 640w, /assets/cases/2021-04-28-linnei-papaya/01.jpg 1600w" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" alt="葉面褪綠斑駁"><figcaption>圖一、葉面褪綠斑駁</figcaption></figure>
@@ -17,7 +16,7 @@ published: false   # 等 Lai 看過草圖再公開
 
 <div class="photo-grid">
 <figure class="photo"><img src="/assets/cases/2021-04-28-linnei-papaya/02.jpg" srcset="/assets/thumbs/cases/2021-04-28-linnei-papaya/02.webp 640w, /assets/cases/2021-04-28-linnei-papaya/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉背聚集的葉蟎"><figcaption>葉背聚集的葉蟎</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2021-04-28-linnei-papaya/05.jpg" srcset="/assets/thumbs/cases/2021-04-28-linnei-papaya/05.webp 640w, /assets/cases/2021-04-28-linnei-papaya/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉表刺吸危害造成褪綠"><figcaption>葉表刺吸危害造成褪綠</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2021-04-28-linnei-papaya/05.jpg" srcset="/assets/thumbs/cases/2021-04-28-linnei-papaya/05.webp 640w, /assets/cases/2021-04-28-linnei-papaya/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉蟎刺吸，造成葉背斑點褪綠"><figcaption>葉蟎刺吸，造成葉背斑點褪綠</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2021-04-28-linnei-papaya/06.jpg" srcset="/assets/thumbs/cases/2021-04-28-linnei-papaya/06.webp 640w, /assets/cases/2021-04-28-linnei-papaya/06.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉片褪綠，部分黃化"><figcaption>葉片褪綠，部分黃化</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2021-04-28-linnei-papaya/07.jpg" srcset="/assets/thumbs/cases/2021-04-28-linnei-papaya/07.webp 640w, /assets/cases/2021-04-28-linnei-papaya/07.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="葉背褪綠斑點"><figcaption>葉背褪綠斑點</figcaption></figure>
 </div>

@@ -6,7 +6,6 @@ location: 南投縣埔里鎮
 diagnosis: 百香果熱潛蠅（<i>Tropicomyia passiflorella</i>）、百香果炭疽病、低溫生理障礙、百香果病毒病害、物理性磨擦傷害
 cover: /assets/cases/2021-04-20-puli-passion-fruit/04.jpg
 cover_caption: 百香果葉片炭疽病
-published: false   # 等 Lai 看過草圖再公開
 ---
 
 <figure class="photo wide"><img src="/assets/cases/2021-04-20-puli-passion-fruit/01.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/01.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/01.jpg 1600w" sizes="(max-width: 820px) 100vw, 760px" loading="lazy" decoding="async" alt="露天栽培的百香果園"><figcaption>圖一、露天栽培的百香果園</figcaption></figure>
@@ -16,8 +15,8 @@ published: false   # 等 Lai 看過草圖再公開
 ## 第一區：熱潛蠅與炭疽病
 
 <div class="photo-grid">
-<figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/02.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/02.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="熱潛蠅幼蟲在葉片留下的蛇行潛道"><figcaption>熱潛蠅幼蟲在葉片留下的蛇行潛道</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/03.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/03.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/03.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="以放大鏡檢查果實表面的蛀食痕跡"><figcaption>以放大鏡檢查果實表面的蛀食痕跡</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/02.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/02.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="熱潛蠅幼蟲在葉片上取食，留下隧道狀鑽食痕跡"><figcaption>熱潛蠅幼蟲在葉片上取食，留下隧道狀鑽食痕跡</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/03.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/03.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/03.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="熱潛蠅於果實上的鑽食痕跡"><figcaption>熱潛蠅於果實上的鑽食痕跡</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/04.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/04.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/04.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="炭疽病"><figcaption>葉片同心輪紋病斑，外圍有黃暈：炭疽病</figcaption></figure>
 </div>
 
@@ -39,7 +38,7 @@ published: false   # 等 Lai 看過草圖再公開
 <figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/08.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/08.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/08.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="植株葉片畸形皺縮"><figcaption>植株葉片畸形皺縮</figcaption></figure>
 </div>
 
-零星植株整株葉片畸形皺縮。以放大鏡檢查葉片，沒有發現葉蟎等小型害蟲；而且是整株出現、不是局部，因此排除生理障礙，較可能是病毒病害。
+零星植株整株葉片畸形皺縮。鏡檢葉片，沒有發現葉蟎等小型害蟲；而且是整株出現、不是局部，因此排除生理障礙，較可能是病毒病害。
 
 ## 第四區：靠著水管的葉片皺縮
 
