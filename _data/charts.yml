@@ -33,14 +33,19 @@
   updated: 2026-12
 
 - crop: 蓮霧
-  title: 蓮霧病害推薦用藥
+  title: 蓮霧病害核准用藥
   image: waxapple-disease.jpg
-  updated: 2025-02
+  updated: 2026-12
 
 - crop: 蓮霧
-  title: 蓮霧蟲害推薦用藥
+  title: 蓮霧蟲害核准用藥
   image: waxapple-pest.jpg
-  updated: 2025-02
+  updated: 2026-12
+
+- crop: 蓮霧
+  title: 蓮霧生長調節核准用藥
+  image: waxapple-growth.jpg
+  updated: 2026-12
 
 - crop: 文旦
   title: 文旦病害核准用藥
