@@ -39,7 +39,7 @@ published: false   # 等 Lai 看過草圖再公開
 <figure class="photo"><img src="/assets/cases/2021-04-20-puli-passion-fruit/08.jpg" srcset="/assets/thumbs/cases/2021-04-20-puli-passion-fruit/08.webp 640w, /assets/cases/2021-04-20-puli-passion-fruit/08.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="植株葉片畸形皺縮"><figcaption>植株葉片畸形皺縮</figcaption></figure>
 </div>
 
-零星植株整株葉片畸形皺縮。以放大鏡檢查葉片，沒有發現葉蟎等小型害蟲；而且是整株出現、不是局部，因此排除生理障礙，較可能是病毒病害。
+零星植株整株葉片畸形皺縮。鏡檢葉片，沒有發現葉蟎等小型害蟲；而且是整株出現、不是局部，因此排除生理障礙，較可能是病毒病害。
 
 ## 第四區：靠著水管的葉片皺縮
 
