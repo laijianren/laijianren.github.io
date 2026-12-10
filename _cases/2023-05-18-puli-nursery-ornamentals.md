@@ -30,7 +30,7 @@ published: false   # 等 Lai 看過草圖再公開
 <figure class="photo"><img src="/assets/cases/2023-05-18-puli-nursery/03.jpg" srcset="/assets/thumbs/cases/2023-05-18-puli-nursery/03.webp 640w, /assets/cases/2023-05-18-puli-nursery/03.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="營養障礙"><figcaption>葉片褪綠、葉脈顏色較深：營養障礙</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2023-05-18-puli-nursery/04.jpg" srcset="/assets/thumbs/cases/2023-05-18-puli-nursery/04.webp 640w, /assets/cases/2023-05-18-puli-nursery/04.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="紫斑病"><figcaption>葉片褐色圓形或橢圓形壞疽：紫斑病</figcaption></figure>
 <figure class="photo"><img src="/assets/cases/2023-05-18-puli-nursery/05.jpg" srcset="/assets/thumbs/cases/2023-05-18-puli-nursery/05.webp 640w, /assets/cases/2023-05-18-puli-nursery/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="病葉背面"><figcaption>病葉背面</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2023-05-18-puli-nursery/06.jpg" srcset="/assets/thumbs/cases/2023-05-18-puli-nursery/06.webp 640w, /assets/cases/2023-05-18-puli-nursery/06.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="病斑組織鏡檢"><figcaption>病斑組織鏡檢</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2023-05-18-puli-nursery/06.jpg" srcset="/assets/thumbs/cases/2023-05-18-puli-nursery/06.webp 640w, /assets/cases/2023-05-18-puli-nursery/06.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="鏡檢孢子為：Cercospora gerberae"><figcaption>鏡檢孢子為：<i>Cercospora gerberae</i></figcaption></figure>
 </div>
 
 ## 蜀葵：病毒病害
