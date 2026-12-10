@@ -123,7 +123,7 @@
     return '<button type="button" class="bdg t' + b.t + ' ' + (hex ? 'hex' : 'disc') + '" data-n="' + n + '" title="' + n + '・' + G.g + '・' + RAR[b.t][0] + '"><svg viewBox="-6 -6 112 112" aria-hidden="true">' + o + '</svg><small>' + n + '</small></button>';
   }
   function ribbon(t, col) {
-    return '<path d="M14 84 H86 L82 90.5 L86 97 H14 L18 90.5 Z" fill="' + col + '" stroke="#1d150b" stroke-width=".6"/><text x="50" y="93.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fdf8ea" letter-spacing="1.5" font-family="Noto Serif TC, serif">' + t + '</text>';
+    return '<path d="M14 84 H86 L82 90.5 L86 97 H14 L18 90.5 Z" fill="' + col + '" stroke="#1d150b" stroke-width=".6"/><text x="50" y="93.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fdf8ea" letter-spacing="1.5" font-family="Noto Serif TC Sub, Noto Serif TC, serif">' + t + '</text>';
   }
   // 特別成就：掛在緞帶上的勳章，多數分銅、銀、金三級。Lai 還在考慮內容，先不顯示（SHOW_MEDALS = false），進度照常記錄
   var SHOW_MEDALS = false;
@@ -221,7 +221,7 @@
       var q = pool[Math.floor(Math.random() * pool.length)], opts = [q.n];
       while (opts.length < 4) { var n = names[Math.floor(Math.random() * names.length)]; if (opts.indexOf(n) < 0) opts.push(n); }
       opts.sort(function () { return Math.random() - .5; });
-      qz.querySelector('img').src = q.p.src;
+      qz.querySelector('img').src = q.p.thumb || q.p.src;  // 徵答照片框不大，用縮圖就很清楚
       qz.querySelector('.np-quiz-msg').textContent = '';
       var box = qz.querySelector('.np-quiz-opts'); box.innerHTML = '';
       opts.forEach(function (o) {

@@ -44,7 +44,7 @@ description: 每週整理全球植物病蟲害疫情、檢疫政策與用藥新�
     <summary>
       <span class="wk-no">{{ is.issue }}</span><span class="wk-date">{{ is.date }}・{{ is.items.size }} 則</span>
       {%- assign pics = is.items | where_exp: 'x', 'x.img' -%}
-      {%- if pics.size > 0 %}<span class="wk-strip" aria-hidden="true">{% for it in pics limit: 4 %}<img src="{{ it.img | relative_url }}" alt="" loading="lazy" decoding="async">{% endfor %}</span>{% endif %}
+      {%- if pics.size > 0 %}<span class="wk-strip" aria-hidden="true">{% for it in pics limit: 4 %}<img src="{{ it.still | default: it.img | relative_url }}" alt="" loading="lazy" decoding="async">{% endfor %}</span>{% endif %}
       <span class="wk-sum">{% if is.highlights %}{{ is.highlights | first }}{% endif %}</span>
     </summary>
     {%- if is.highlights.size > 1 %}<div class="wk-hl"><p class="wk-hl-k">本週重點</p><ol>{% for h in is.highlights %}<li>{{ h }}</li>{% endfor %}</ol></div>{% endif %}

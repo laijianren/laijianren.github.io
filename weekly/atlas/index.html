@@ -18,7 +18,7 @@ description: 全球疫情週報的每張插圖都能玩：點標示認識病蟲�
 
 <div class="at-main">
   <figure class="at-plate">
-    <div class="at-stage" id="at-stage"><img id="at-img" alt="" width="1200" height="600" decoding="async"></div>
+    <div class="at-stage" id="at-stage"><img id="at-img" alt="" width="1200" height="600" decoding="async"><video id="at-vid" muted loop playsinline width="1200" height="600" hidden></video></div>
     <figcaption class="at-ctrl">
       <button type="button" class="at-btn" id="at-play">❚❚ 暫停動畫</button>
       <span class="at-cap" id="at-cap"></span>
@@ -40,7 +40,7 @@ description: 全球疫情週報的每張插圖都能玩：點標示認識病蟲�
   var AT = {{ at | jsonify }};
   var BASE = {{ '' | relative_url | jsonify }}, WK = {{ site.data.weekly_issues.url | jsonify }};
   var $ = function (s) { return document.querySelector(s); };
-  var stage = $('#at-stage'), img = $('#at-img'), panel = $('#at-panel');
+  var stage = $('#at-stage'), img = $('#at-img'), vid = $('#at-vid'), panel = $('#at-panel');
   var cur = '', mode = 'explore', st = {}, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function issueOf(k) { return AT.issues.filter(function (i) { return i.keys.indexOf(k) >= 0; })[0]; }
@@ -59,7 +59,12 @@ description: 全球疫情週報的每張插圖都能玩：點標示認識病蟲�
     if (txt) m.textContent = txt; stage.appendChild(m); return m;
   }
   function meter(list) { return '<div class="at-meter">' + list.map(function (r) { return '<span class="' + (r === 1 ? 'ok' : r === 0 ? 'miss' : '') + '"></span>'; }).join('') + '</div>'; }
-  function showImg() { var S = AT.items[cur]; img.src = BASE + (!playing && S.still ? S.still : S.img); $('#at-play').textContent = playing ? '❚❚ 暫停動畫' : '▶ 播放動畫'; $('#at-play').hidden = !S.still; }
+  function showImg() {
+    var S = AT.items[cur], mp4 = /\.mp4$/.test(S.img), on = playing || !S.still;
+    // 動畫是 .mp4 小影片：播放時用 <video>，暫停時顯示靜態圖
+    if (mp4) { img.src = BASE + S.still; vid.hidden = !on; if (on) { if (vid.getAttribute('src') !== BASE + S.img) vid.src = BASE + S.img; vid.play().catch(function () {}); } else vid.pause(); }
+    else { vid.hidden = true; vid.pause(); img.src = BASE + (!playing && S.still ? S.still : S.img); }
+    $('#at-play').textContent = playing ? '❚❚ 暫停動畫' : '▶ 播放動畫'; $('#at-play').hidden = !S.still; }
   $('#at-play').onclick = function () { playing = !playing; showImg(); };
 
   function renderExplore(sel) {

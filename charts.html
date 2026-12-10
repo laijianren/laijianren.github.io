@@ -22,7 +22,9 @@ description: 植物診療師 Lai 製作的作物核准用藥圖表（茭白筍�
         <p class="meta">{% if c.updated %}資料時間 {{ c.updated }}{% endif %}{% if c.note %}・{{ c.note }}{% endif %}</p>
       </figcaption>
       <a href="{{ '/assets/charts/' | append: c.image | relative_url }}">
-        <img src="{{ '/assets/charts/' | append: c.image | relative_url }}" alt="{{ c.title | default: c.crop }}" loading="lazy">
+        {%- assign full = '/assets/charts/' | append: c.image | relative_url -%}
+        {%- assign thumb = c.image | split: '.' | first | prepend: '/assets/thumbs/charts/' | append: '.webp' | relative_url %}
+        <img src="{{ full }}" srcset="{{ thumb }} 1200w, {{ full }} 2160w" sizes="(max-width: 960px) 100vw, 900px" alt="{{ c.title | default: c.crop }}" loading="lazy">
       </a>
     </figure>
     {% endfor %}

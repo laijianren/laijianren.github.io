@@ -3,11 +3,13 @@
 
 用法：python3 -I _tools/atlas_sync.py <圖鑑 index.html> [<圖鑑 img 資料夾>]
 產生：_data/atlas.json（每張插圖的標示、找找看、小測驗）。
-插圖沿用週報的 assets/weekly/<日期>/NN.webp；週報沒有的，若給了圖鑑 img 資料夾，
-就從圖鑑的連續格圖（sprite sheet）轉成動圖與靜態圖。
+插圖沿用週報的 assets/weekly/<日期>/NN.mp4（動畫）或 NN.webp；週報沒有的，若給了圖鑑 img 資料夾，
+就從圖鑑的連續格圖（sprite sheet）轉成 mp4 小影片與靜態圖。
 """
 import json, os, re, sys
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from anim import save_mp4  # noqa: E402
 
 SRC = sys.argv[1]
 IMG = sys.argv[2] if len(sys.argv) > 2 else None
@@ -29,7 +31,7 @@ def from_sheet(src, S, dst, still):
     fw, fh, cols, n = S['fw'], S['fh'], S['cols'], S['n']
     fr = [im.crop(((i % cols) * fw, (i // cols) * fh, (i % cols + 1) * fw, (i // cols + 1) * fh)).resize((640, 320), Image.LANCZOS) for i in range(n)]
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    fr[0].save(dst, save_all=True, append_images=fr[1:], duration=round(1000 / S['fps']), loop=0, quality=50, method=6)
+    save_mp4(fr, [round(1000 / S['fps'])] * n, dst)
     fr[n // 2].save(still, quality=80)
 
 
@@ -42,7 +44,9 @@ for iss in issues:
     for k in iss['keys']:
         S = spec[k]
         date, no = k[:10], k[11:]
-        dst, still = f'{OUT}/{date}/{no}.webp', f'{OUT}/{date}/{no}.jpg'
+        dst, still = f'{OUT}/{date}/{no}.mp4', f'{OUT}/{date}/{no}.jpg'
+        if not os.path.exists(dst) and os.path.exists(dst[:-4] + '.webp'):  # 週報的靜態插圖
+            dst = dst[:-4] + '.webp'
         if not os.path.exists(dst) and IMG and os.path.exists(os.path.join(IMG, date, f'{no}.webp')):
             from_sheet(os.path.join(IMG, date, f'{no}.webp'), S, dst, still)
         if not os.path.exists(dst):

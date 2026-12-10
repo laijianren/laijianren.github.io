@@ -1,0 +1,7 @@
+{%- comment -%} 週報插圖。動畫是 .mp4 小影片：先放靜態圖，捲到畫面附近時 motion.js 才換成影片播放 {%- endcomment -%}
+{%- assign m = include.it -%}
+{%- if m.img contains '.mp4' -%}
+<img src="{{ m.still | relative_url }}" data-anim="{{ m.img | relative_url }}" alt="{{ m.title | strip_html | escape }}（示意插圖）" loading="lazy" decoding="async" width="800" height="400">
+{%- else -%}
+<img src="{{ m.img | relative_url }}" alt="{{ m.title | strip_html | escape }}（示意插圖）" loading="lazy" decoding="async" width="800" height="400">
+{%- endif -%}

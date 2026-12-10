@@ -1,10 +1,21 @@
 /* 報紙＋手繪版畫風格 */
+/* 字型：自己放的精簡版（只含網站用到的字，見 _tools/make_fonts.py）；缺字時才向 Google Fonts 補 */
+@font-face { font-family: "Noto Serif TC Sub"; font-weight: 400; font-display: swap; src: url(fonts/noto-serif-tc-400.woff2) format("woff2"); }
+@font-face { font-family: "Noto Serif TC Sub"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-tc-600.woff2) format("woff2"); }
+@font-face { font-family: "Noto Serif TC Sub"; font-weight: 900; font-display: swap; src: url(fonts/noto-serif-tc-900.woff2) format("woff2"); }
+@font-face { font-family: "Cactus Classical Serif Sub"; font-display: swap; src: url(fonts/cactus-classical-serif.woff2) format("woff2"); }
+@font-face { font-family: "Iansui Sub"; font-display: swap; src: url(fonts/iansui.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/playfair-display-400i.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700i.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700.woff2) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 900; font-display: swap; src: url(fonts/playfair-display-900.woff2) format("woff2"); }
+@font-face { font-family: "UnifrakturMaguntia"; font-display: swap; src: url(fonts/unifraktur-maguntia.woff2) format("woff2"); }
 :root {
   --paper: #f1ede2; --paper-2: #e7e1d1; --ink: #16130f; --ink-soft: #3f3a32; --muted: #6d665a;
   --red: #b0241b; --rule: #16130f; --hair: #b9b09c;
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-  --text: "Cactus Classical Serif", "Noto Serif TC", "Songti TC", serif;
-  --hand: "Iansui", "Noto Serif TC", serif;
+  --serif: "Noto Serif TC Sub", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --text: "Cactus Classical Serif Sub", "Cactus Classical Serif", "Noto Serif TC Sub", "Noto Serif TC", "Songti TC", serif;
+  --hand: "Iansui Sub", "Iansui", "Noto Serif TC Sub", "Noto Serif TC", serif;
   --display: "Playfair Display", Georgia, serif;
   --black: "UnifrakturMaguntia", "Playfair Display", serif;
 }
@@ -772,8 +783,8 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
 .wk-card[hidden] { display: none; }
 .wk-lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.6rem; align-items: center; padding-bottom: 1.6rem; border-bottom: 1px solid var(--hair); }
 .wk-art { display: block; aspect-ratio: 2 / 1; overflow: hidden; border: 1px solid var(--hair); background: var(--paper-2); }
-.wk-art img, .wk-art picture { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-.wk-card:hover .wk-art img { transform: scale(1.04); }
+.wk-art img, .wk-art picture, .wk-art video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.wk-card:hover .wk-art img, .wk-card:hover .wk-art video { transform: scale(1.04); }
 .wk-body { display: grid; gap: .25rem; }
 .wk-kick { font-size: .78rem; letter-spacing: .1em; color: var(--muted); }
 .wk-cat { color: var(--red); margin-right: .6em; }
@@ -807,7 +818,7 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
   .wk-cat { display: block; margin: 0; }
   .wk-count { width: 100%; margin: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .wk-art img { transition: none; } .wk-card:hover .wk-art img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wk-art img, .wk-art video { transition: none; } .wk-card:hover .wk-art img, .wk-card:hover .wk-art video { transform: none; } }
 
 /* 404 頁 */
 .np-404 { text-align: center; padding: 3rem 0 4rem; }
@@ -827,7 +838,8 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
 .at-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.6rem; align-items: start; }
 .at-plate { margin: 0; border: 1px solid var(--hair); background: var(--paper-2); }
 .at-stage { position: relative; aspect-ratio: 2 / 1; touch-action: manipulation; }
-.at-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.at-stage img, .at-stage video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.at-stage video[hidden] { display: none; }
 .at-stage.finding { cursor: crosshair; }
 .at-ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .5rem .8rem; border-top: 1px solid var(--hair); font-size: .85rem; color: var(--muted); }
 .at-btn { font: inherit; font-size: .92rem; background: transparent; color: var(--ink); border: 1px solid var(--ink); padding: .3rem .9rem; cursor: pointer; min-height: 40px; }

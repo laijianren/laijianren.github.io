@@ -36,7 +36,7 @@ title: 頭版
         // 依「第幾週」輪流挑一張，同一週大家看到的都一樣
         var d = new Date(), week = Math.floor((d - new Date(2026, 0, 5)) / 6048e5);
         var p = list[((week * 37) % list.length + list.length) % list.length];
-        f.querySelector('img').src = p.src; f.querySelector('img').alt = p.cap.replace(/<[^>]+>/g, '');
+        var im = f.querySelector('img'); if (p.thumb) im.srcset = p.thumb + ' 1x, ' + p.src + ' 2x'; im.src = p.src;  // 一般螢幕用縮圖、高解析螢幕用原圖 f.querySelector('img').alt = p.cap.replace(/<[^>]+>/g, '');
         f.querySelector('.week-link').href = p.url;
         f.querySelector('.week-cap').innerHTML = p.cap;
         f.querySelector('.week-src').textContent = '　出自〈' + p.title + '〉' + (p.loc ? '・' + p.loc.split('、')[0] : '');
@@ -68,7 +68,7 @@ title: 頭版
       <h2 class="section-label">全球疫情週報</h2>
       <p class="kicker">{{ gw.issue }}・{{ gw.date }}</p>
       {%- assign wk1 = site.data.weekly_issues.issues | first -%}{%- assign wkimg = wk1.items | first -%}
-      {%- if wkimg.img and wk1.issue == gw.issue %}<a class="wk-art" href="{{ '/weekly/' | relative_url }}" aria-label="全球疫情週報">{% if wkimg.still %}<picture><source media="(prefers-reduced-motion: reduce)" srcset="{{ wkimg.still | relative_url }}">{% endif %}<img src="{{ wkimg.img | relative_url }}" alt="{{ wkimg.title | strip_html | escape }}（示意插圖）" loading="lazy" decoding="async" width="800" height="400">{% if wkimg.still %}</picture>{% endif %}</a>{% endif %}
+      {%- if wkimg.img and wk1.issue == gw.issue %}<a class="wk-art" href="{{ '/weekly/' | relative_url }}" aria-label="全球疫情週報">{% include wk-media.html it=wkimg %}</a>{% endif %}
       <ul class="dispatch wire">
         {% for it in gw.items %}<li><a href="{{ '/weekly/' | relative_url }}"><b>{{ it.region }}</b>　{{ it.title }}{% if it.sci %}（<em>{{ it.sci }}</em>）{% endif %}</a></li>{% endfor %}
       </ul>

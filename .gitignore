@@ -1,2 +1,4 @@
 _site/
 .jekyll-cache/
+_tools/.fontcache/
+__pycache__/

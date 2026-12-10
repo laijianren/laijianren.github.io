@@ -15,7 +15,7 @@
 
     <section class="ny-hero">
       <a class="ny-art" href="{{ c_case.url | relative_url }}" data-go>
-        <figure class="ny-photo" data-url="{{ c_case.url | relative_url }}"><div class="ny-frame"><img class="on" src="{{ c_case.cover | relative_url }}" alt="{{ c_case.cover_caption | default: c_case.title }}"></div><figcaption>{{ c_case.cover_caption | default: c_case.title }}</figcaption></figure>
+        <figure class="ny-photo" data-url="{{ c_case.url | relative_url }}"><div class="ny-frame"><img class="on" data-src="{{ c_case.cover | relative_url }}" alt="{{ c_case.cover_caption | default: c_case.title }}"></div><figcaption>{{ c_case.cover_caption | default: c_case.title }}</figcaption></figure>
       </a>
       <div class="ny-lead">
         <p class="ny-k">本期頭條</p>
@@ -55,6 +55,7 @@
   document.getElementById('cv-date').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日・星期' + '日一二三四五六'.charAt(d.getDay());
   // 頭條照片：整張完整顯示（不切到葉片、果實），畫框跟著照片方向變成直式或橫式；只輪播同方向的照片，畫框才不會跳動
   var ph = c.querySelector('.ny-photo'), fr = ph.querySelector('.ny-frame'), first = fr.querySelector('img');
+  first.src = first.getAttribute('data-src');  // 開頭畫面真的要出現時才下載照片
   function fit(im) { var r = im.naturalWidth / im.naturalHeight; fr.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight; fr.style.width = 'min(100%, ' + (72 * r).toFixed(1) + 'vh)'; }
   if (first.complete && first.naturalWidth) fit(first); else first.addEventListener('load', function () { fit(first); });
   fetch('{{ "/assets/photos.json" | relative_url }}').then(function (r) { return r.json(); }).then(function (list) {

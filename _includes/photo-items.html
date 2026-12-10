@@ -12,7 +12,8 @@
     {%- if capText contains '圖一' -%}{%- continue -%}{%- endif -%}
     {%- if include.format == 'json' -%}
       {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
-      {"src":{{ src | relative_url | jsonify }},"cap":{{ cap | strip | jsonify }},"title":{{ d.title | jsonify }},"url":{{ d.url | relative_url | jsonify }},"date":{{ d.date | date: '%Y-%m-%d' | jsonify }},"crop":{{ d.crop | jsonify }},"loc":{{ d.location | jsonify }},"kind":"{{ kind }}"}
+      {%- assign th = src | replace_first: '/assets/', '/assets/thumbs/' | replace: '.jpg', '.webp' -%}
+      {"src":{{ src | relative_url | jsonify }},"thumb":{{ th | relative_url | jsonify }},"cap":{{ cap | strip | jsonify }},"title":{{ d.title | jsonify }},"url":{{ d.url | relative_url | jsonify }},"date":{{ d.date | date: '%Y-%m-%d' | jsonify }},"crop":{{ d.crop | jsonify }},"loc":{{ d.location | jsonify }},"kind":"{{ kind }}"}
     {%- else -%}
       <a class="wall-item" href="{{ d.url | relative_url }}" data-cap="{{ capText | escape }}" data-crop="{{ d.crop | escape }}"><img src="{{ src | relative_url }}" alt="{{ capText | escape }}" loading="lazy"><span class="wall-cap">{{ cap | strip }}</span><span class="wall-src">{{ d.title }}</span></a>
     {%- endif -%}

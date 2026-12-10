@@ -221,3 +221,26 @@
 // 照片防右鍵另存、防拖曳（搭配浮水印的輕度保護）
 document.addEventListener('contextmenu', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
 document.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
+// 週報插圖動畫（.mp4 小影片）：頁面先放靜態圖，捲到畫面附近才換成影片播放，離開畫面就暫停；
+// 設定「減少動態效果」時維持靜態圖
+(function () {
+  var imgs = document.querySelectorAll('img[data-anim]');
+  if (!imgs.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function swap(im) {
+    var v = document.createElement('video');
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', im.alt);
+    v.width = im.width; v.height = im.height; v.poster = im.currentSrc || im.src; v.src = im.getAttribute('data-anim');
+    im.replaceWith(v); return v;
+  }
+  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(imgs, swap); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var el = e.target;
+      if (el.tagName === 'IMG') { if (e.isIntersecting) { io.unobserve(el); io.observe(swap(el)); } }
+      else if (e.isIntersecting) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } else el.pause();
+    });
+  }, { rootMargin: '200px 0px' });
+  Array.prototype.forEach.call(imgs, function (im) { io.observe(im); });
+})();

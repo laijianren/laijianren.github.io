@@ -2,12 +2,14 @@
 """把「全球植物病蟲害週報」頁面整理成網站資料。
 
 用法：python3 -I _tools/weekly_sync.py <週報 index.html> <週報 img 資料夾>
-產生：_data/weekly_issues.yml（各期重點）與 assets/weekly/<日期>/NN.webp（插圖，動圖另附 NN.jpg 靜態圖）。
+產生：_data/weekly_issues.yml（各期重點）與 assets/weekly/<日期>/NN.webp（插圖；動圖轉成 NN.mp4 小影片，另附 NN.jpg 靜態圖）。
 已轉好的插圖不會重做。
 """
 import html, os, re, struct, sys
 import yaml
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from anim import save_mp4  # noqa: E402
 
 SRC, IMG = sys.argv[1], sys.argv[2]
 OUT = 'assets/weekly'
@@ -37,18 +39,19 @@ def durations(path):
 
 
 def convert(src, date, n):
+    """動圖 → NN.mp4 小影片＋NN.jpg 靜態圖；靜態圖 → NN.webp。"""
     os.makedirs(f'{OUT}/{date}', exist_ok=True)
-    dst = f'{OUT}/{date}/{n:02d}.webp'; still = dst[:-5] + '.jpg'
+    dst = f'{OUT}/{date}/{n:02d}.webp'; mp4 = dst[:-5] + '.mp4'; still = dst[:-5] + '.jpg'
     im = Image.open(src); frames = getattr(im, 'n_frames', 1)
     if frames > 1:
-        if not os.path.exists(dst):
+        if not os.path.exists(mp4):
             durs = durations(src) or [80] * frames
             fr = []
             for f in range(frames):
                 im.seek(f); fr.append(im.convert('RGB').resize((640, 320), Image.LANCZOS))
-            fr[0].save(dst, save_all=True, append_images=fr[1:], duration=durs[:frames], loop=0, quality=50, method=6)
+            save_mp4(fr, durs, mp4)
             fr[frames // 2].save(still, quality=80)
-        return dst, still
+        return mp4, still
     if not os.path.exists(dst):
         im.convert('RGB').resize((800, 400), Image.LANCZOS).save(dst, quality=78, method=6)
     return dst, None
@@ -84,8 +87,8 @@ for part in re.split(r'<div class="issue" id="', s)[1:]:
             img = still = None
             if os.path.exists(src):
                 img, still = convert(src, date, no)
-            elif os.path.exists(dst):  # 這次沒下載、但之前已轉好的插圖
-                img = dst
+            elif os.path.exists(dst[:-5] + '.mp4') or os.path.exists(dst):  # 這次沒下載、但之前已轉好的插圖
+                img = dst[:-5] + '.mp4' if os.path.exists(dst[:-5] + '.mp4') else dst
                 still = dst[:-5] + '.jpg' if os.path.exists(dst[:-5] + '.jpg') else None
             if img:
                 it['img'] = '/' + img
