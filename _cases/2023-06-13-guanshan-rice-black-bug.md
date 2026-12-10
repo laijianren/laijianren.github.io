@@ -20,7 +20,7 @@ published: false   # 等 Lai 看過草圖再公開
 <figure class="photo"><img src="/assets/cases/2023-06-13-guanshan-rice/05.jpg" srcset="/assets/thumbs/cases/2023-06-13-guanshan-rice/05.webp 640w, /assets/cases/2023-06-13-guanshan-rice/05.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="水稻黑椿象被黑僵菌感染"><figcaption>水稻黑椿象被黑僵菌感染</figcaption></figure>
 </div>
 
-稻株上有褐色的刺吸狀小斑點，並找到水稻黑椿象。
+稻株上有褐色的刺吸狀小斑點，並找到水稻黑椿象，部分成蟲已被黑僵菌感染。
 
 ## 胡麻葉枯病
 
@@ -41,7 +41,7 @@ published: false   # 等 Lai 看過草圖再公開
 
 ## 建議處理
 
-- **水稻黑椿象**：推薦藥劑有丁基加保扶、加保利、免扶克、免敵克、治滅蝨、速殺氟、繁米松等，也可以用黑殭菌進行生物防治
+- **水稻黑椿象**：推薦藥劑有丁基加保扶、加保利、免扶克、免敵克、治滅蝨、速殺氟、繁米松等，也可以用黑僵菌進行生物防治
 - **胡麻葉枯病**：推薦藥劑有普克利、鋅錳乃浦、錳乃浦等
 
 以上為 2023 年診斷時的推薦藥劑，使用前請到防檢局農藥資訊服務網確認最新登記。
