@@ -13,7 +13,7 @@ published: false   # 等 Lai 看過草圖再公開
 
 <div class="photo-grid">
 <figure class="photo"><img src="/assets/cases/2021-05-06-puli-passion-fruit/01.jpg" srcset="/assets/thumbs/cases/2021-05-06-puli-passion-fruit/01.webp 640w, /assets/cases/2021-05-06-puli-passion-fruit/01.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="炭疽病"><figcaption>葉片同心輪紋病斑，周圍有黃暈：炭疽病</figcaption></figure>
-<figure class="photo"><img src="/assets/cases/2021-05-06-puli-passion-fruit/02.jpg" srcset="/assets/thumbs/cases/2021-05-06-puli-passion-fruit/02.webp 640w, /assets/cases/2021-05-06-puli-passion-fruit/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="幼果與新梢受害"><figcaption>幼果與新梢受害</figcaption></figure>
+<figure class="photo"><img src="/assets/cases/2021-05-06-puli-passion-fruit/02.jpg" srcset="/assets/thumbs/cases/2021-05-06-puli-passion-fruit/02.webp 640w, /assets/cases/2021-05-06-puli-passion-fruit/02.jpg 1600w" sizes="(max-width: 600px) 46vw, 260px" loading="lazy" decoding="async" alt="幼果表面有凹陷小斑點，可能為薊馬危害"><figcaption>幼果表面有凹陷小斑點，可能為薊馬危害</figcaption></figure>
 </div>
 
 露天栽培，全園都有發生。葉片上有明顯的同心輪紋病斑、周圍有黃暈；果實表面有許多凹點。
