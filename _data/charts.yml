@@ -50,4 +50,9 @@
 - crop: 文旦
   title: 文旦病害核准用藥
   image: pomelo-disease.jpg
-  updated: 2025-01
+  updated: 2026-12
+
+- crop: 文旦
+  title: 文旦雜草核准用藥
+  image: pomelo-weed.jpg
+  updated: 2026-12
