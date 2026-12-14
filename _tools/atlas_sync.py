@@ -36,7 +36,47 @@ def from_sheet(src, S, dst, still):
 
 
 s = open(SRC, encoding='utf-8').read()
-spec = json.loads(re.search(r'const SPEC = (\{.*?\});\n', s).group(1))
+m = re.search(r'const SPEC = (\{.*?\});\n', s)
+if not m:
+    # 2026-12 起的新版週報：圖鑑資料在 initPlayers(document, {...})，只含最新一期；插圖是動態 webp，
+    # 由 weekly_sync.py 轉成 assets/weekly/<日期>/NN.mp4。這裡把新一期併進既有的 _data/atlas.json。
+    spec = json.loads(re.search(r'^initPlayers\(document, (\{.*\})\);?\s*$', s, re.M).group(1))
+    old = json.load(open('_data/atlas.json', encoding='utf-8'))
+    items, out_issues = dict(old['items']), [i for i in old['issues']]
+    opts = dict(re.findall(r'<option value="(i[\d-]+)">([^<]+)</option>', s))
+    by_date = {}
+    for k in spec:
+        by_date.setdefault(k[:10], []).append(k)
+    for date, ks in sorted(by_date.items(), reverse=True):
+        iid = 'i' + date
+        part = s.split(f'<div class="issue" id="{iid}"', 1)[1]
+        rng = re.search(r'涵蓋期間\s*([^｜<]+)', part)
+        keys = []
+        for k in sorted(ks):
+            S = spec[k]; no = k[11:]
+            dst, still = f'{OUT}/{date}/{no}.mp4', f'{OUT}/{date}/{no}.jpg'
+            if not os.path.exists(dst) and os.path.exists(dst[:-4] + '.webp'):
+                dst = dst[:-4] + '.webp'
+            if not os.path.exists(dst):
+                print('沒有插圖，略過', k); continue
+            h3 = re.search(rf'<article id="i{k}">.*?<h3>(.*?)</h3>', s, re.S)
+            title = re.sub(r'<[^>]+>', '', h3.group(1)) if h3 else S.get('name', '')
+            title = re.sub(r'^\d+\.\s*', '', title).split('：')[0].strip()
+            it = {f: S.get(f, '') for f in ('name', 'sci', 'intro', 'spots', 'find', 'quiz')}
+            it['title'] = title
+            it['img'] = '/' + dst
+            if os.path.exists(still):
+                it['still'] = '/' + still
+            items[k] = tw(it); keys.append(k)
+        if keys:
+            out_issues = [i for i in out_issues if i['id'] != iid]
+            out_issues.insert(0, {'id': iid, 'issue': opts[iid].split('｜')[0].strip(),
+                                  'range': rng.group(1).strip() if rng else opts[iid].split('｜')[1].strip(), 'keys': keys})
+    out_issues.sort(key=lambda i: i['id'], reverse=True)
+    json.dump({'issues': out_issues, 'items': items}, open('_data/atlas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(len(out_issues), '期', len(items), '張')
+    sys.exit(0)
+spec = json.loads(m.group(1))
 issues = json.loads(re.search(r'const ISSUES = (\[.*?\]);\n', s).group(1))
 items, out_issues = {}, []
 for iss in issues:

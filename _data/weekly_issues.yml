@@ -1,6 +1,103 @@
 # 全球植物病蟲害週報各期重點（新到舊），由 _tools/weekly_sync.py 產生。全文在 url 的週報頁，網址加 #期別 id 可直接開該期
 url: https://claude.ai/artifact/F4giETFJzRxQeqP952t59R
 issues:
+- issue: 第 9 期
+  date: 2026/12/14
+  id: i2026-12-14
+  highlights:
+  - 防檢署 12 月 8 日公告修正輸入植物檢疫規定，2027 年元旦生效：番茄褐皺果病毒管制從種子擴及番茄與甜椒種苗，疫區種苗須附輸出前實驗室檢測證明；秋行軍蟲等已在臺立足的生物則移出檢疫處理名單。
+  - 日本預告解除臺灣芒果的品種與產地限制，愛文、海頓以外的品種也能輸日，條件是通過針對東方果實蠅與瓜實蠅的蒸熱處理（果心攝氏 46.5 度維持 30 分鐘），意見徵集到 12 月 30 日。
+  - 雲林銀葉粉蝨密度上升，臺南場籲開花結果期的番茄防粉蝨：粉蝨帶毒後可傳播無藥可治的番茄黃化捲葉病毒，發現新葉黃化捲曲應儘早拔除病株，並配合黃色黏紙與防蟲網阻隔。
+  items:
+  - 'no': 1
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 葉背的白色小蟲一飛起，新葉就捲成小湯匙：雲林銀葉粉蝨密度上升，臺南場籲開花結果期的番茄防粉蝨、預防無藥可治的黃化捲葉病毒病
+    sci: Bemisia tabaci
+    img: /assets/weekly/2026-12-14/01.mp4
+    still: /assets/weekly/2026-12-14/01.jpg
+  - 'no': 2
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 日本
+    title: 樹下堆起碎烏龍麵般的木屑：桃紅頸天牛 7 月才首次在長野現蹤，4 個月擴及 12 個市町村、318 株受害，長野縣公布地域防除戰略，目標 2028 年度根除
+    sci: Aromia bungii
+    img: /assets/weekly/2026-12-14/02.mp4
+    still: /assets/weekly/2026-12-14/02.jpg
+  - 'no': 3
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 果皮鱗溝裡的白色小蟲決定外銷成敗：中國公布新一批臺東鳳梨釋迦果園與包裝廠註冊，防檢署指檢疫條件未變、雙方仍未諮商，2021 年讓釋迦停運的太平洋臀紋粉介殼蟲仍須零檢出
+    sci: Planococcus minor
+    img: /assets/weekly/2026-12-14/03.mp4
+    still: /assets/weekly/2026-12-14/03.jpg
+  - 'no': 4
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 蔥管像擰過的毛巾一樣扭轉：冷熱乾溼交替，臺南場籲防蔥蒜類黑腐病、紫斑病、炭疽病與薊馬，青蔥、洋蔥近期出現捲葉型炭疽病，臺灣已知病原至少三種
+    sci: Colletotrichum siamense
+    img: /assets/weekly/2026-12-14/04.mp4
+    still: /assets/weekly/2026-12-14/04.jpg
+  - 'no': 5
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 葉背一團蓋著黃絨毛的卵、入夜才爬上葉片的幼蟲：二期稻收割後轉種蘿蔔、落花生，彰化 11 月下旬斜紋夜蛾密度明顯上升，芳苑蘿蔔田達黃燈警戒，縣府籲傍晚噴藥、性費洛蒙誘殺與翻耕浸水淹蛹
+    sci: Spodoptera litura
+    img: /assets/weekly/2026-12-14/05.mp4
+    still: /assets/weekly/2026-12-14/05.jpg
+  - 'no': 6
+    cat: 病蟲害疫情
+    cont:
+    - 非洲
+    region: 埃及
+    title: 果實上滲出亮黑色孢子漿，病菌最後吃掉根冠：新擬盤多毛孢讓埃及草莓面積少四成、產量腰斬，業者指源頭是進口種苗在疫染區繁殖
+    sci: Neopestalotiopsis rosae
+    img: /assets/weekly/2026-12-14/06.mp4
+    still: /assets/weekly/2026-12-14/06.jpg
+  - 'no': 7
+    cat: 檢疫與政策
+    cont:
+    - 亞洲
+    region: 日本
+    title: 不再只認愛文、海頓：日本預告解除臺灣芒果品種與產地限制，所有品種只要通過蒸熱處理就能輸日，針對東方果實蠅與瓜實蠅的「熱關卡」照舊，意見徵集到 12 月 30 日
+    sci: Bactrocera dorsalis
+    img: /assets/weekly/2026-12-14/07.mp4
+    still: /assets/weekly/2026-12-14/07.jpg
+  - 'no': 8
+    cat: 檢疫與政策
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 從種子管到種苗：防檢署公告修正輸入植物檢疫規定、2027 年元旦生效，把番茄褐皺果病毒管制擴及番茄與甜椒種苗，並將秋行軍蟲等 37 種已在臺立足的生物移出檢疫處理名單
+    sci: Tobamovirus fructirugosum
+    img: /assets/weekly/2026-12-14/08.mp4
+    still: /assets/weekly/2026-12-14/08.jpg
+  - 'no': 9
+    cat: 農藥與防治資材
+    cont: []
+    region: 美國
+    title: 全球第一款噴灑式 RNA 殺蟲劑走到三年大限：美國 EPA 2023 年限期核准的 Calantha（ledprona）年底到期，截至 12 月 13 日仍未見延長公告，它的對手科羅拉多馬鈴薯甲蟲已對 54 種殺蟲劑產生抗性
+    sci: Leptinotarsa decemlineata
+    img: /assets/weekly/2026-12-14/09.mp4
+    still: /assets/weekly/2026-12-14/09.jpg
+  - 'no': 10
+    cat: 研究進展
+    cont:
+    - 歐洲
+    region: 德國（國際合作）
+    title: 一個真菌蛋白把植物細胞改造成導管：Cell Host & Microbe 研究找出黃萎病菌效應蛋白 TRADE，它劫持寄主的 mRNA 脫帽機器，讓葉脈旁的細胞轉型長出新導管，受感染植物反而更耐旱
+    sci: Verticillium dahliae
+    img: /assets/weekly/2026-12-14/10.mp4
+    still: /assets/weekly/2026-12-14/10.jpg
 - issue: 第 8 期
   date: 2026/11/30
   id: i2026-11-30

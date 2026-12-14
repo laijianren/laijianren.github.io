@@ -58,10 +58,19 @@ def convert(src, date, n):
 
 
 s = open(SRC, encoding='utf-8').read()
+# 2026-12 起週報只內嵌最新一期，往期改成 issues/<日期>.js 延遲載入；沒有內容的往期沿用舊資料
+try:
+    OLD = {i['id']: i for i in yaml.safe_load(open('_data/weekly_issues.yml', encoding='utf-8'))['issues']}
+except Exception:
+    OLD = {}
 opts = dict(re.findall(r'<option value="(i[\d-]+)">([^<]+)</option>', s))
 issues = []
 for part in re.split(r'<div class="issue" id="', s)[1:]:
     iid = part[:part.index('"')]; date = iid[1:]
+    if '<article' not in part.split('<div class="issue"')[0]:
+        if iid in OLD:
+            issues.append(OLD[iid])
+        continue
     num, d = [x.strip() for x in opts[iid].split('｜')]
     hl = [italic(clean(x)) for x in re.findall(r'<li>(.*?)</li>', part.split('</ol>')[0], re.S)]
     items = []
