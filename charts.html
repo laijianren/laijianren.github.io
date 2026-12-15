@@ -9,7 +9,7 @@ description: 植物診療師 Lai 製作的作物核准用藥圖表（茭白筍�
 {% assign charts = site.data.charts %}
 {% if charts and charts.size > 0 %}
   {% assign groups = charts | group_by: 'crop' %}
-  <p class="crop-jump">{% for g in groups %}<a href="#{{ forloop.index }}">{{ g.name }}</a>{% endfor %}</p>
+  <p class="crop-jump crop-tabs"><a href="#all" class="on" aria-current="true">全部</a>{% for g in groups %}<a href="#{{ forloop.index }}">{{ g.name }}</a>{% endfor %}</p>
   <div class="chart-index">
   {% for g in groups %}
   <section class="chart-row" id="{{ forloop.index }}">
@@ -27,6 +27,33 @@ description: 植物診療師 Lai 製作的作物核准用藥圖表（茭白筍�
   </section>
   {% endfor %}
   </div>
+<script>
+// 點作物只顯示該作物的圖，點「全部」回到總覽；沒有 JavaScript 時就是一般的頁內連結
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.crop-tabs a')), box = document.querySelector('.chart-index');
+  if (!tabs.length || !box) return;
+  var rows = [].slice.call(box.querySelectorAll('.chart-row'));
+  function show(id) {
+    var one = rows.some(function (r) { return r.id === id; });
+    rows.forEach(function (r) { r.hidden = one && r.id !== id; });
+    box.classList.toggle('solo', one);
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('href') === '#' + (one ? id : 'all');
+      t.classList.toggle('on', on);
+      if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = t.getAttribute('href').slice(1);
+      history.replaceState(null, '', '#' + id);
+      show(id);
+    });
+  });
+  show(location.hash.slice(1));
+})();
+</script>
 {% else %}
 <p class="meta">目前還沒有圖表。把圖片放進 <code>assets/charts/</code>，再到 <code>_data/charts.yml</code> 加一筆就會出現在這裡。</p>
 {% endif %}

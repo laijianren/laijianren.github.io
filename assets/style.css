@@ -900,3 +900,9 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
   .chart-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 0; }
   .chart-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
+.crop-jump.crop-tabs a.on[aria-current] { background: var(--ink); color: var(--paper); text-decoration: none; }
+.chart-row[hidden] { display: none; }
+.chart-index.solo .chart-row { display: block; border-bottom: 0; }
+.chart-index.solo .chart-row[hidden], .chart-index.solo .chart-row h2 { display: none; }
+.chart-index.solo .chart-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+@media (max-width: 640px) { .chart-index.solo .chart-grid { grid-template-columns: 1fr; } }
