@@ -885,3 +885,18 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
 .at-banner:hover { border-color: var(--red); }
 .at-banner:hover b { color: var(--red); }
 @media (max-width: 640px) { .at-banner { grid-template-columns: minmax(0, 1fr); } }
+
+/* 用藥圖表：一種作物一列縮圖 */
+.chart-intro { margin: 0 0 18px; }
+.chart-intro + .crop-jump { margin-bottom: 4px; border-top-width: 3px; }
+.chart-row { scroll-margin-top: 12px; display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--hair); }
+.chart-row h2 { margin: 0; padding: 0; border: 0; font-size: 1.35rem; }
+.chart-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.chart-grid .chart { margin: 0; }
+.chart-grid .chart img { aspect-ratio: 16 / 9; object-fit: cover; box-shadow: none; }
+.chart-grid .chart figcaption { border: 0; padding: 6px 0 0; margin: 0; flex-wrap: nowrap; }
+.chart-grid .chart figcaption h3 { font-size: 1rem; }
+@media (max-width: 640px) {
+  .chart-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 0; }
+  .chart-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}

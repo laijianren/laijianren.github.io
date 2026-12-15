@@ -97,7 +97,7 @@
   var items = links.map(function (el) {
     var img = el.tagName === 'IMG' ? el : el.querySelector('img');
     var fig = el.closest('figure');
-    var cap = fig && fig.querySelector('h3') ? fig.querySelector('h3').textContent : (img.alt || '');
+    var cap = fig && !fig.classList.contains('chart') && fig.querySelector('h3') ? fig.querySelector('h3').textContent : (img.alt || '');
     return { el: el, src: el.tagName === 'A' ? el.href : img.src, cap: cap };
   });
 
