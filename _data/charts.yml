@@ -61,3 +61,13 @@
   title: 文旦雜草核准用藥
   image: pomelo-weed.jpg
   updated: 2026-12
+
+- crop: 荔枝
+  title: 荔枝病害核准用藥
+  image: lychee-disease.jpg
+  updated: 2026-12
+
+- crop: 荔枝
+  title: 荔枝蟲害核准用藥
+  image: lychee-pest.jpg
+  updated: 2026-12
