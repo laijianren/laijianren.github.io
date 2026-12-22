@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""把 Lai 的「植物病害文獻圖書館」artifact 同步成網站「病蟲害知識」的圖解文章。
+
+用法：先把圖書館的 index.html 和所有圖片存到同一個資料夾（例如 /tmp/library/），再執行
+    python3 -I _tools/pest_sync.py /tmp/library [圖書館版本]
+會更新：_pests/<網址名>.html、assets/pests/<網址名>/、assets/pest-visual.css 上半部、
+_data/pest_library.yml 的 version。圖書館刪掉的文章，網站上對應的頁面也會刪掉。
+規則：台→臺（論文原標題不改）、拿掉 claude.ai 連結、加署名「植物診療師 Lai 整理・文獻圖解」。
+"""
+import os, re, shutil, sys, glob
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
+KEEP_TAI = ['台灣檬果病害之發生現況']   # 論文原標題，保留原字
+
+def load_cfg():
+    txt = open(f'{ROOT}/_data/pest_library.yml', encoding='utf-8').read()
+    arts = {}
+    for k, slug, crops, summ in re.findall(r'^\s+([\w-]+): \{ slug: ([\w-]+), crops: \[([^\]]*)\](?:, summary: ([^}]*?))? \}', txt, re.M):
+        arts[k] = (slug, [c.strip() for c in crops.split(',') if c.strip()], summ.strip())
+    return txt, arts
+
+def scope_sel(s):
+    s = s.strip()
+    if s in (':root', 'body'): return '.pv'
+    s = s.replace('.cards', '.pv-grid').replace('.tag', '.pv-tag')
+    if s.startswith(('#home', '.card ', '.card.', '.card:', '.book', '*', '[hidden]')) or s == '.card': return None
+    return '.pv ' + s
+
+def scope(block):
+    out, i = [], 0
+    while i < len(block):
+        j = block.find('{', i)
+        if j < 0: break
+        sel = block[i:j].strip()
+        if sel.startswith('@'):
+            depth, k = 0, j
+            while True:
+                if block[k] == '{': depth += 1
+                elif block[k] == '}':
+                    depth -= 1
+                    if depth == 0: break
+                k += 1
+            if sel.startswith('@keyframes'): out.append(block[i:k+1].strip())
+            else:
+                inner = scope(block[j+1:k])
+                if inner: out.append(sel + '{' + inner + '}')
+            i = k + 1; continue
+        k = block.find('}', j)
+        sels = [x for x in (scope_sel(s) for s in sel.split(',')) if x]
+        if sels: out.append(','.join(sels) + '{' + block[j+1:k] + '}')
+        i = k + 1
+    return '\n'.join(out)
+
+EXTRA = '''
+/* 網站整合：蓋掉網站共用樣式 */
+.pv{background:var(--bg);margin-inline:calc(50% - 50vw);margin-block:-8px -40px;font-size:16.5px}
+.pv h1,.pv h2{color:var(--ink);border:0;padding:0}
+.pv table{border:0}.pv th{white-space:normal;letter-spacing:0;border-bottom:1px solid var(--line);font-weight:700}.pv td{border-bottom:1px solid var(--line)}.pv tr:last-child td{border-bottom:0}.pv h2::after{content:none!important;display:none!important}
+.pv a,.pv main a,.pv a:hover{background:none!important}
+.pv main img{max-width:100%;border:0;box-shadow:none}
+.pv table{margin:0;font-family:var(--sans)}.pv th,.pv td{background:none;font-family:var(--sans)}
+.pv article header{margin:0}
+.pv .pv-by{font:15px/1.5 var(--sans);margin-top:10px;opacity:.85}
+'''
+MARK = '\n/* 病蟲害知識首頁：書封卡片 */'
+
+def strip(h): return re.sub(r'<[^>]+>', '', h).strip()
+
+def main():
+    html = open(f'{SRC}/index.html', encoding='utf-8').read()
+    cfg_txt, cfg = load_cfg()
+    # CSS
+    css = re.search(r'<style>(.*?)</style>', html, re.S).group(1)
+    scoped = scope(css)
+    scoped = re.sub(r'--serif:[^;]*;--sans:[^;}]*', '--serif:"Noto Serif TC Sub","Noto Serif TC","Songti TC",serif;--sans:"Cactus Classical Serif Sub","Cactus Classical Serif","Noto Serif TC Sub",serif', scoped, count=1)
+    cpath = f'{ROOT}/assets/pest-visual.css'
+    tail = open(cpath, encoding='utf-8').read().split(MARK, 1)[1]
+    open(cpath, 'w', encoding='utf-8').write('/* 病蟲害知識圖解文章的樣式（來自 Lai 的「植物病害文獻圖書館」，由 _tools/pest_sync.py 產生），只作用在 .pv 裡面 */\n' + scoped + EXTRA + MARK + tail)
+    # 首頁卡片的說明文字
+    cards = {m.group(1): m.group(2) for m in re.finditer(r'<a class="card [^"]*" href="#([\w-]+)">(.*?)</a>', html, re.S)}
+    done = set()
+    for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
+        aid, art = m.group(1), m.group(2)
+        slug, crops, summ = cfg.get(aid, (aid, None, ''))
+        title = strip(re.search(r'<h1>(.*?)</h1>', art, re.S).group(1))
+        if crops is None: crops = [title[:2]]
+        card = cards.get(aid, '')
+        summary = strip(re.search(r'<div class="txt">.*?<p>(.*?)</p>', card, re.S).group(1)) if card else ''
+        if summ: summary = summ
+        if summary and not summary.endswith('。'): summary += '。'
+        cover_sub = re.search(r'<div aria-hidden="true"><p>(.*?)</p>', card, re.S)
+        cover_sub = cover_sub.group(1) if cover_sub else ''
+        pathogens = [strip(x) for x in re.findall(r'<i>(.*?)</i>', re.search(r'<div class="txt">(.*?)</div>', card, re.S).group(1))] if card else []
+        imgs = sorted(set(re.findall(r'(?:src|href)="([\w.-]+\.(?:jpg|jpeg|png|webp|svg))"', art) + re.findall(r'url\(([\w.-]+\.(?:jpg|jpeg|png|webp))\)', art)))
+        cover = re.search(r'--im:url\(([\w.-]+)\)', art)
+        cover = cover.group(1) if cover else (imgs[0] if imgs else '')
+        base = f'/assets/pests/{slug}/'
+        if os.path.isdir(ROOT + base): shutil.rmtree(ROOT + base)
+        os.makedirs(ROOT + base)
+        for f in imgs:
+            shutil.copy(f'{SRC}/{f}', ROOT + base + f)
+            art = art.replace(f'"{f}"', f'"{{{{ \'{base}{f}\' | relative_url }}}}"').replace(f'url({f})', f'url({{{{ \'{base}{f}\' | relative_url }}}})')
+        art = art.replace('<a href="#home">回首頁</a>', '<a href="{{ \'/pests/\' | relative_url }}">← 病蟲害知識</a>')
+        art = art.replace('class="cards"', 'class="pv-grid"').replace('class="tag"', 'class="pv-tag"')
+        art = re.sub(r'<p class="full">.*?</p>', '', art, flags=re.S)
+        art = re.sub(r'<a[^>]*href="https://claude\.ai/[^"]*"[^>]*>(.*?)</a>', r'\1', art, flags=re.S)
+        art = art.replace('</p></header>', '</p><p class="pv-by">植物診療師 Lai 整理・文獻圖解</p></header>', 1)
+        for i, k in enumerate(KEEP_TAI): art = art.replace(k, f'\x00{i}\x00')
+        art = art.replace('台', '臺')
+        for i, k in enumerate(KEEP_TAI): art = art.replace(f'\x00{i}\x00', k)
+        fm = ('---\nlayout: pest-visual\nsource: library\n'
+              f'title: {title}\ncategory: 病害\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
+              f'summary: {summary.replace("台", "臺")}\ncover: {base}{cover}\ncover_sub: "{cover_sub}"\n'
+              f'description: {title}圖解：{summary.replace("台", "臺")}\n---\n')
+        open(f'{ROOT}/_pests/{slug}.html', 'w', encoding='utf-8').write(fm + '<div class="pv">\n<article>' + art + '</article>\n</div>\n')
+        done.add(slug); print('更新', slug, title)
+    for f in glob.glob(f'{ROOT}/_pests/*.html'):
+        slug = os.path.basename(f)[:-5]
+        if slug not in done and 'source: library' in open(f, encoding='utf-8').read():
+            os.remove(f); shutil.rmtree(f'{ROOT}/assets/pests/{slug}', ignore_errors=True); print('刪除', slug)
+    if VERSION:
+        open(f'{ROOT}/_data/pest_library.yml', 'w', encoding='utf-8').write(re.sub(r'^version: \S+', f'version: {VERSION}', cfg_txt, count=1, flags=re.M))
+
+if __name__ == '__main__':
+    main()
