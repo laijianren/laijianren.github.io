@@ -1,8 +1,12 @@
 # 「植物病害文獻圖書館」(claude.ai/artifact/D9ExmKegvQFJ5bKyFN129M) 同步到病蟲害知識的設定。
 # 由 _tools/pest_sync.py 讀取。key = 圖書館裡的文章 id（去掉 p-），值 = 網站網址名稱與作物。
-# summary 可省略，省略時用圖書館首頁卡片上的說明。
+# category 可省略（預設 病害）；summary 可省略，省略時用圖書館首頁卡片上的說明。
 # 圖書館新增文章時，若這裡沒有設定，會直接用文章 id 當網址、作物用病名前兩個字。
-version: 1797949806-60cf   # 上次同步的圖書館版本（同步後自動更新）
+version: 1797957282-c8b2   # 上次同步的圖書館版本（同步後自動更新）
 articles:
   mango-malformation: { slug: mango-malformation, crops: [芒果], summary: 花穗短縮變粗、枝梢擠成一簇；病害循環、防治效果與臺灣的情形。 }
   maize-yeast: { slug: maize-smut, crops: [玉米], summary: 瘤黑粉病與絲黑穗病怎麼分、什麼時候感染、怎麼防治。 }
+  tomato-late-blight: { slug: tomato-late-blight, crops: [番茄] }
+  potato-late-blight: { slug: potato-late-blight, crops: [馬鈴薯] }
+  papaya-mealybug: { slug: papaya-mealybug, crops: [木瓜], category: 蟲害 }
+  root-knot-nematode: { slug: root-knot-nematode, crops: [番茄, 瓜類, 蔬菜], category: 線蟲 }

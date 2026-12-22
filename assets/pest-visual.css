@@ -8,6 +8,9 @@
 .pv p{margin:0}
 .pv article header{--h:#e8eddd;background:linear-gradient(90deg,var(--h) calc(100% - 520px),#0000 calc(100% - 420px)),var(--im) right 68%/520px auto no-repeat var(--h);color:#143f38;padding:14px max(20px,calc(50vw - 470px)) 52px}
 .pv #p-maize-yeast header{--h:#f8edcf}
+.pv #p-papaya-mealybug header{--h:#f4ecd2}
+.pv #p-tomato-late-blight header{--h:#fbe3d6}
+.pv #p-potato-late-blight header{--h:#e3ebdd}
 .pv header a{color:inherit;display:inline-block;padding:9px 0}
 .pv header h1{font-size:clamp(34px,7vw,52px);line-height:1.25;margin-top:20px}
 .pv header p{font:18px/1.5 var(--serif);margin-top:4px}
@@ -187,8 +190,8 @@ main a.pv-card,.pv-card{--h:#e8eddd;display:flex;flex-direction:column;border:1.
 .pv-book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003 0,#fff3 1.2%,#0000 2.4%,#0002 4.2%,#0000 6.5%)}
 .pv-book div{position:relative;z-index:1;padding:10cqw 4cqw 0 6cqw;text-align:center}
 .pv-book p{margin:0;font:italic 4.5cqw/1.35 "Noto Serif TC Sub","Noto Serif TC",serif}
-.pv-book b{display:block;font:900 14cqw/1.2 "Noto Serif TC Sub",serif;letter-spacing:.03em;margin-top:2.2cqw}
-.pv-txt{padding:18px 22px 22px}.pv-txt h2{font-size:28px;margin:0 0 4px;color:#143f38}.pv-txt h2::after{content:none!important;display:none!important}
+.pv-book b{display:block;white-space:nowrap;font:900 min(14cqw,calc(84cqw / var(--n,5)))/1.2 "Noto Serif TC Sub",serif;letter-spacing:.03em;margin-top:2.2cqw}
+.pv-txt{padding:18px 22px 22px}.pv-txt h2{font-size:28px;margin:0 0 4px;color:#143f38;border:0;padding:0}.pv-txt h2::after{content:none!important;display:none!important}
 .pv-txt i{display:block;font-size:16px;line-height:1.5}.pv-txt p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#4f6a63}
 @media(prefers-reduced-motion:reduce){.pv-card{transition:none}}
 main a.pv-card{text-decoration:none!important}

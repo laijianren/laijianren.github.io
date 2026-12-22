@@ -10,13 +10,13 @@ _data/pest_library.yml 的 version。圖書館刪掉的文章，網站上對應�
 import os, re, shutil, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
-KEEP_TAI = ['台灣檬果病害之發生現況']   # 論文原標題，保留原字
+KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
 def load_cfg():
     txt = open(f'{ROOT}/_data/pest_library.yml', encoding='utf-8').read()
     arts = {}
-    for k, slug, crops, summ in re.findall(r'^\s+([\w-]+): \{ slug: ([\w-]+), crops: \[([^\]]*)\](?:, summary: ([^}]*?))? \}', txt, re.M):
-        arts[k] = (slug, [c.strip() for c in crops.split(',') if c.strip()], summ.strip())
+    for k, slug, crops, cat, summ in re.findall(r'^\s+([\w-]+): \{ slug: ([\w-]+), crops: \[([^\]]*)\](?:, category: ([^,}]+?))?(?:, summary: ([^}]*?))? \}', txt, re.M):
+        arts[k] = (slug, [c.strip() for c in crops.split(',') if c.strip()], cat.strip() or '病害', summ.strip())
     return txt, arts
 
 def scope_sel(s):
@@ -90,9 +90,11 @@ def main():
     # 首頁卡片的說明文字
     cards = {m.group(1): m.group(2) for m in re.finditer(r'<a class="card [^"]*" href="#([\w-]+)">(.*?)</a>', html, re.S)}
     done = set()
+    order = 0
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
-        slug, crops, summ = cfg.get(aid, (aid, None, ''))
+        order += 1
+        slug, crops, cat, summ = cfg.get(aid, (aid, None, '病害', ''))
         title = strip(re.search(r'<h1>(.*?)</h1>', art, re.S).group(1))
         if crops is None: crops = [title[:2]]
         card = cards.get(aid, '')
@@ -120,7 +122,8 @@ def main():
         art = art.replace('台', '臺')
         for i, k in enumerate(KEEP_TAI): art = art.replace(f'\x00{i}\x00', k)
         fm = ('---\nlayout: pest-visual\nsource: library\n'
-              f'title: {title}\ncategory: 病害\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
+              f'order: {order}\n'
+              f'title: {title}\ncategory: {cat}\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
               f'summary: {summary.replace("台", "臺")}\ncover: {base}{cover}\ncover_sub: "{cover_sub}"\n'
               f'description: {title}圖解：{summary.replace("台", "臺")}\n---\n')
         open(f'{ROOT}/_pests/{slug}.html', 'w', encoding='utf-8').write(fm + '<div class="pv">\n<article>' + art + '</article>\n</div>\n')
