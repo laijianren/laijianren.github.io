@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- comment -%}病蟲害知識的「圖解文章」版型：內文是整篇 HTML（圖、病害循環、長條圖、表格、參考文獻），樣式在 assets/pest-visual.css。{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/pest-visual.css' | relative_url }}">
+{{ content }}
+<script>
+(function(){var fs=document.querySelectorAll('.pv figure');if(!('IntersectionObserver' in window)){fs.forEach(function(f){f.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});fs.forEach(function(f){io.observe(f)})})();
+</script>

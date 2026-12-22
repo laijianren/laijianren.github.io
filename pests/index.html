@@ -3,7 +3,22 @@ title: 病蟲害知識
 description: 植物病害與害蟲的辨識、發生條件與防治重點整理。
 ---
 <h1>病蟲害知識</h1>
-{% assign groups = site.pests | group_by: 'category' %}
+{%- assign visual = site.pests | where: 'layout', 'pest-visual' -%}
+{%- if visual.size > 0 %}
+<link rel="stylesheet" href="{{ '/assets/pest-visual.css' | relative_url }}">
+<p class="pv-intro">每一篇都附上文獻來源，點書封進去看圖解：病徵對照、病害循環、防治效果與臺灣的情形。</p>
+<nav class="pv-shelf" aria-label="圖解文章">
+  {%- for p in visual %}
+  <a class="pv-card" href="{{ p.url | relative_url }}">
+    <div class="pv-art"><div class="pv-book"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div></div>
+    <div class="pv-txt"><h2>{{ p.title }}</h2>{% assign ps = p.pathogen | split: '、' %}{% for x in ps %}<i>{{ x }}</i>{% endfor %}<p>{{ p.summary }}</p></div>
+  </a>
+  {%- endfor %}
+</nav>
+{%- endif %}
+{%- assign others = site.pests | where_exp: 'p', "p.layout != 'pest-visual'" -%}
+{%- if others.size > 0 %}
+{% assign groups = others | group_by: 'category' %}
 {% for g in groups %}
 <h2>{{ g.name | default: '其他' }}</h2>
 <div class="cards">
@@ -15,3 +30,4 @@ description: 植物病害與害蟲的辨識、發生條件與防治重點整理�
   {% endfor %}
 </div>
 {% endfor %}
+{%- endif %}
