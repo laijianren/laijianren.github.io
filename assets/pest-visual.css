@@ -1,0 +1,183 @@
+/* 病蟲害知識圖解文章的樣式（來自 Lai 的「植物病害文獻圖書館」），只作用在 .pv 裡面 */
+.pv{color-scheme:light;--bg:#fffdf8;--ink:#143f38;--mut:#4f6a63;--line:#143f3822;--on:#c4452f;--r:#e2603f;--b:#14746a;--q:#f3b64c;--g:#14746a;--soft:#fffdf8;--edge:#143f3866;
+--serif:"Noto Serif TC Sub","Noto Serif TC","Songti TC",serif;--sans:"Cactus Classical Serif Sub","Cactus Classical Serif","Noto Serif TC Sub",serif}
+.pv{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
+.pv a{color:var(--on);text-underline-offset:3px;text-decoration-thickness:1px}
+.pv :focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.pv h1,.pv h2{font-family:var(--serif);font-weight:900;text-wrap:balance;margin:0}
+.pv p{margin:0}
+.pv article header{--h:#e8eddd;background:linear-gradient(90deg,var(--h) calc(100% - 520px),#0000 calc(100% - 420px)),var(--im) right 68%/520px auto no-repeat var(--h);color:#143f38;padding:14px max(20px,calc(50vw - 470px)) 52px}
+.pv #p-maize-yeast header{--h:#f8edcf}
+.pv header a{color:inherit;display:inline-block;padding:9px 0}
+.pv header h1{font-size:clamp(34px,7vw,52px);line-height:1.25;margin-top:20px}
+.pv header p{font:18px/1.5 var(--serif);margin-top:4px}
+.pv main{max-width:980px;margin:auto;padding:28px 20px 56px;}
+.pv .pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pv .pv-grid>.pv-tag,.pv .pv-grid>.w,.pv .refs,.pv .full,.pv .sec{grid-column:1/-1}
+.pv .sec{display:flex;align-items:baseline;gap:12px;margin:18px 0 -4px;font:900 21px/1.4 var(--serif)}
+.pv .sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.pv .sec em{font:400 14px var(--sans);color:var(--mut);font-style:normal}
+.pv .pv-tag,.pv figcaption,.pv .full{font-size:14px;color:var(--mut)}
+.pv figure{margin:0;padding:clamp(20px,2.6vw,30px);border:1.5px solid var(--edge);border-radius:20px;background:#fdf0cc;container-type:inline-size;scroll-margin-top:16px}
+.pv .refs{scroll-margin-top:0}
+.pv figure:nth-of-type(4n+2){background:#dff0e8}
+.pv figure:nth-of-type(4n+3){background:#fde3d8}
+.pv figure:nth-of-type(4n){background:#dcedf2}
+.pv figure h2,.pv .refs h2{font-size:25px;line-height:1.35}
+.pv figure h2+p{margin-top:6px;max-width:44em}
+.pv figure>div,.pv figure>svg,.pv figure>ol{margin-top:20px}
+.pv figcaption{margin-top:22px;line-height:1.7}
+.pv main a{color:inherit;text-decoration-color:#143f3866}
+.pv main a:hover{color:var(--on);text-decoration-color:currentColor}
+.pv .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px 20px}
+.pv .pair img{display:block;width:100%;height:auto;border-radius:4px}
+.pv .pair b{display:flex;align-items:center;gap:8px;font:600 19px/1.4 var(--serif);margin-top:10px}
+.pv .pair b::before,.pv .nit b::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--k)}
+.pv .pair p{font-size:15px;line-height:1.65}
+.pv .r{--k:var(--r)}
+.pv .b{--k:var(--b)}
+.pv .q{--k:var(--q)}
+.pv .g{--k:var(--g)}
+.pv .cyc{display:block;width:100%;max-width:680px;margin-inline:auto;font-family:var(--sans)}
+.pv .nd{fill:var(--soft)}
+.pv .cyc text{text-anchor:middle;fill:var(--ink)}
+.pv .cyc .ph{fill:#fffdf6;stroke:var(--edge);stroke-width:1.5}
+.pv .cyc image{pointer-events:none}
+.pv .n1{font:900 25px var(--serif)}
+.pv .cyc .n2{font-size:18.5px;fill:var(--mut)}
+.pv .n3{font-size:21px}
+.pv .al{fill:none;stroke:var(--r);stroke-width:4}
+.pv .ah{fill:var(--r)}
+.pv .ct .n1{fill:var(--on)}
+.pv .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:22px 18px}
+.pv .tiles b{display:block;font:900 34px/1.2 var(--serif)}
+.pv .tiles span{display:block;font-size:15px;line-height:1.6;margin-top:6px}
+.pv .tiles small{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.pv .bars{display:grid;gap:14px}
+.pv .bar{display:grid;grid-template-columns:11em 1fr;align-items:center;gap:0 14px;position:relative}
+.pv .bar span{line-height:1.45}
+.pv .bar i{height:24px;width:var(--w);background:var(--k);border-radius:0 4px 4px 0;grid-area:1/2}
+.pv .bar b{grid-area:1/2;margin-left:calc(var(--w) + 8px);white-space:nowrap}
+.pv .span{display:grid;gap:12px;font-size:15px}
+.pv .ax,.pv .sp{display:grid;grid-template-columns:7em 1fr 13em;gap:14px;align-items:center}
+.pv .ax>div,.pv .sp>div{position:relative;height:22px}
+.pv .ax u{position:absolute;top:0;text-decoration:none;color:var(--mut)}
+.pv .ax em{position:absolute;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:14px}
+.pv .sp>div{background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.pv .sp i{position:absolute;top:3px;height:16px;background:var(--k);border-radius:4px}
+.pv .sp b{font-weight:400}
+.pv .steps{list-style:none;padding:0;margin-bottom:0;counter-reset:s;display:grid;gap:18px}
+.pv .steps li{counter-increment:s;position:relative;padding-left:52px}
+.pv .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font:600 18px var(--serif)}
+.pv .steps li:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:38px;bottom:-14px;width:2px;background:#e2603f55}
+.pv .steps b{font:600 19px/1.7 var(--serif)}
+.pv .tw{overflow-x:auto}
+.pv table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;line-height:1.65}
+.pv th,.pv td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+.pv th{font-weight:700;color:var(--mut)}
+.pv tr:last-child td{border-bottom:0}
+.pv td:first-child{font-weight:700;min-width:8em}
+.pv .ev{white-space:nowrap}
+.pv .ev::before{content:"";display:inline-block;width:42px;height:9px;margin-right:8px;border-radius:2px;background:linear-gradient(90deg,var(--g) var(--e),var(--line) var(--e))}
+.pv .e2{--e:66%}
+.pv .e1{--e:33%}
+.pv .e0{--e:0%}
+.pv .tw2{display:grid;gap:12px}
+.pv .big{font:900 24px/1.4 var(--serif);color:var(--on)}
+.pv .stage{display:grid;gap:10px;font-size:15px}
+.pv .hd,.pv .rw{display:grid;grid-template-columns:6em repeat(5,1fr);gap:4px;align-items:center}
+.pv .hd em{font-style:normal;color:var(--mut);text-align:center;font-size:14px}
+.pv .rw i{font-style:normal;background:var(--k);color:#fff;border-radius:4px;padding:7px 8px;text-align:center;line-height:1.4}
+.pv .rw .lt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--k)}
+.pv .nit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pv .nit b{display:flex;align-items:center;gap:8px;font:600 19px var(--serif)}
+.pv .nit p{font-size:17px;margin-top:6px}
+.pv .nit strong{font:900 26px/1.3 var(--serif);display:block}
+.pv .refs{padding-top:44px;}
+.pv .refs ul{padding-left:1.2em;margin:12px 0 0;font-size:14.5px;line-height:1.65}
+.pv .refs li{margin-top:7px;overflow-wrap:anywhere}
+.pv .full{margin-top:24px}
+.pv .cym{display:none}
+.pv figure .bar i,.pv figure .sp i,.pv figure .rw i{--p:0}
+.pv .in .bar i{animation:grow .9s .1s cubic-bezier(.22,1,.36,1) both}
+.pv .in .sp i,.pv .in .rw i{animation:fade .6s both}
+@keyframes grow{from{width:0}}
+@keyframes fade{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.pv .in .bar b{animation:fade .5s .5s both}
+.pv .in .tiles>div{animation:up .55s both}
+.pv .in .steps li{animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pv .cyc g.nd0{transform-box:fill-box;transform-origin:center}
+.pv .in .tiles>div:nth-child(2),.pv .in .steps li:nth-child(2){animation-delay:.09s}
+.pv .in .tiles>div:nth-child(3),.pv .in .steps li:nth-child(3){animation-delay:.18s}
+.pv .in .tiles>div:nth-child(4),.pv .in .steps li:nth-child(4){animation-delay:.27s}
+.pv .in .steps li:nth-child(5){animation-delay:.36s}
+.pv .cyc .al{stroke-dasharray:var(--l) var(--l);stroke-dashoffset:var(--l)}
+.pv .in .cyc .al{animation:draw .7s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pv .cyc g.nd0{opacity:0}
+.pv .in .cyc g.nd0{opacity:1}
+.pv .in .cyc .al{stroke-dashoffset:0}
+.pv .in .cyc g.nd0{animation:up .5s both}
+.pv .cyc .sp1{opacity:0}
+.pv .in .cyc .sp1{animation:drift 3.4s linear infinite}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@container(max-width:480px){.pv .bar i{width:calc(var(--w)*.8)}
+.pv .bar b{margin-left:calc(var(--w)*.8 + 8px)}
+.pv .bar{grid-template-columns:1fr}
+.pv .bar i,.pv .bar b{grid-area:2/1}
+.pv .ax,.pv .sp{grid-template-columns:1fr;gap:2px}
+.pv .ax span{display:none}
+.pv .ax{margin-inline:6px 48px}
+.pv .sp>div{margin-right:42px}
+.pv .sp b{color:var(--mut)}
+.pv .pair{grid-template-columns:1fr 1fr;gap:22px 14px}}
+@media(max-width:760px){.pv .pv-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.pv .cyc{display:none}
+.pv .steps.cym{display:grid}
+.pv p.cym{display:block;margin-top:16px}
+.pv table{min-width:0}
+.pv table,.pv tbody,.pv tr,.pv td{display:block}
+.pv tr:first-child{display:none}
+.pv tr{padding:12px 0;border-bottom:1px solid var(--line)}
+.pv tr:last-child{border:0}
+.pv td{border:0;padding:2px 0}
+.pv td:not(:first-child)::before{content:attr(data-h);display:block;font-size:14px;color:var(--mut)}
+.pv td:first-child{font-size:17px}
+.pv .hd,.pv .rw{grid-template-columns:repeat(5,1fr);}
+.pv .hd span{display:none}
+.pv .rw span{grid-column:1/-1}
+.pv .rw i{margin-left:0}
+.pv .rw i[style*="4/6"]{grid-column:3/5!important}
+.pv .rw i[style*="2/4"]{grid-column:1/3!important}
+.pv article header{background:linear-gradient(var(--h) 38%,#0000 60%),var(--im) 50% 66%/115% auto no-repeat var(--h);padding-bottom:230px}}
+@media(prefers-reduced-motion:reduce){.pv .in *{animation:none!important}
+.pv .cyc .al{stroke-dashoffset:0}
+.pv .cyc g.nd0,.pv .cyc .sp1{opacity:1}}
+/* 網站整合：蓋掉網站共用樣式 */
+.pv{background:var(--bg);margin-inline:calc(50% - 50vw);margin-block:-8px -40px;font-size:16.5px}
+.pv h1,.pv h2{color:var(--ink);border:0;padding:0}
+.pv table{border:0}.pv th{white-space:normal;letter-spacing:0;border-bottom:1px solid var(--line);font-weight:700}.pv td{border-bottom:1px solid var(--line)}.pv tr:last-child td{border-bottom:0}.pv h2::after{content:none!important;display:none!important}
+.pv a,.pv main a,.pv a:hover{background:none!important}
+.pv main img{max-width:100%;border:0;box-shadow:none}
+.pv table{margin:0;font-family:var(--sans)}.pv th,.pv td{background:none;font-family:var(--sans)}
+.pv article header{margin:0}
+.pv .pv-by{font:15px/1.5 var(--sans);margin-top:10px;opacity:.85}
+/* 病蟲害知識首頁：書封卡片 */
+.pv-intro{color:var(--ink-soft);margin:-4px 0 24px}
+.pv-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px;margin-bottom:40px}
+main a.pv-card,.pv-card{--h:#e8eddd;display:flex;flex-direction:column;border:1.5px solid #143f3866;border-radius:20px;overflow:hidden;text-decoration:none;color:#143f38;background:#fff;background-image:none!important;transition:transform .15s,box-shadow .15s}
+.pv-card:nth-child(2n){--h:#f8edcf}
+.pv-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #143f3824;color:#143f38}
+.pv-art{padding:28px 0 32px;background:var(--h);border-bottom:1.5px solid #143f3866}
+.pv-book{position:relative;display:block;width:min(66%,260px);margin:auto;aspect-ratio:5/7;border-radius:2px 6px 6px 2px;overflow:hidden;background:#efe4c8;color:#143f38;container-type:inline-size;box-shadow:0 1px 2px #0005,0 14px 30px #0004}
+.pv-book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;box-shadow:none;max-width:none}
+.pv-book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003 0,#fff3 1.2%,#0000 2.4%,#0002 4.2%,#0000 6.5%)}
+.pv-book div{position:relative;z-index:1;padding:10cqw 4cqw 0 6cqw;text-align:center}
+.pv-book p{margin:0;font:italic 4.5cqw/1.35 "Noto Serif TC Sub",serif}
+.pv-book b{display:block;font:900 14cqw/1.2 "Noto Serif TC Sub",serif;letter-spacing:.03em;margin-top:2.2cqw}
+.pv-txt{padding:18px 22px 22px}.pv-txt h2{font-size:28px;margin:0 0 4px;color:#143f38}.pv-txt h2::after{content:none!important;display:none!important}
+.pv-txt i{display:block;font-size:16px;line-height:1.5}.pv-txt p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#4f6a63}
+@media(prefers-reduced-motion:reduce){.pv-card{transition:none}}
+main a.pv-card{text-decoration:none!important}
+.js .pv .reveal,.js .pv-card .reveal{opacity:1;transform:none}
