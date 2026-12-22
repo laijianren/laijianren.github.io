@@ -52,13 +52,15 @@ title: 頭版
   <aside class="side">
     <section class="side-block">
       <h2 class="section-label">病蟲害圖鑑</h2>
-      {% for p in site.pests limit: 4 %}
-      <article class="brief">
-        <p class="kicker">{{ p.category }}</p>
-        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-        <p>{{ p.summary }}</p>
-      </article>
-      {% endfor %}
+      {%- assign books = site.pests | where: 'layout', 'pest-visual' -%}
+      <link rel="stylesheet" href="{{ '/assets/pest-visual.css' | relative_url }}">
+      <div class="side-shelf">
+      {%- for p in books limit: 4 %}
+        <a class="side-book" href="{{ p.url | relative_url }}">
+          <div class="pv-book"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div>
+        </a>
+      {%- endfor %}
+      </div>
       <p class="more"><a href="{{ '/pests/' | relative_url }}">全部知識 →</a></p>
     </section>
     {% assign gw = site.data.global_weekly %}

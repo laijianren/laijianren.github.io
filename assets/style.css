@@ -906,3 +906,9 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
 .chart-index.solo .chart-row[hidden], .chart-index.solo .chart-row h2 { display: none; }
 .chart-index.solo .chart-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
 @media (max-width: 640px) { .chart-index.solo .chart-grid { grid-template-columns: 1fr; } }
+/* 頭版側欄：病蟲害圖鑑改成書封 */
+.side-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; margin: 18px 0 14px; }
+.side-book, .side-book * { display: block; text-decoration: none !important; }
+.side-book { color: var(--ink); }
+.side-book .pv-book { width: 100%; transition: transform .25s ease, box-shadow .25s ease; }
+.side-book:hover .pv-book { transform: translateY(-4px) rotate(-1deg); }
