@@ -3,7 +3,6 @@ title: 頭版
 ---
 {% assign recent = site.cases | sort: 'date' | reverse %}
 {% assign lead = recent | first %}
-{% include cover.html %}
 <section class="front">
   <article class="lead-story">
     <p class="kicker">最新診斷・Field Report</p>
