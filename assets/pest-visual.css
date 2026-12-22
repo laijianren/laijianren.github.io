@@ -1,6 +1,6 @@
 /* 病蟲害知識圖解文章的樣式（來自 Lai 的「植物病害文獻圖書館」，由 _tools/pest_sync.py 產生），只作用在 .pv 裡面 */
 .pv{color-scheme:light;--bg:#fffdf8;--ink:#143f38;--mut:#4f6a63;--line:#143f3822;--on:#c4452f;--r:#e2603f;--b:#14746a;--q:#f3b64c;--g:#14746a;--soft:#fffdf8;--edge:#143f3866;
---serif:"Noto Serif TC Sub","Noto Serif TC","Songti TC",serif;--sans:"Cactus Classical Serif Sub","Cactus Classical Serif","Noto Serif TC Sub",serif}
+--serif:"Noto Serif TC Sub","Noto Serif TC","Songti TC",serif;--sans:"Cactus Classical Serif Sub","Cactus Classical Serif","Noto Serif TC Sub","Noto Serif TC",serif}
 .pv{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
 .pv a{color:var(--on);text-underline-offset:3px;text-decoration-thickness:1px}
 .pv :focus-visible{outline:2px solid var(--on);outline-offset:2px}
@@ -175,7 +175,7 @@ main a.pv-card,.pv-card{--h:#e8eddd;display:flex;flex-direction:column;border:1.
 .pv-book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;box-shadow:none;max-width:none}
 .pv-book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0003 0,#fff3 1.2%,#0000 2.4%,#0002 4.2%,#0000 6.5%)}
 .pv-book div{position:relative;z-index:1;padding:10cqw 4cqw 0 6cqw;text-align:center}
-.pv-book p{margin:0;font:italic 4.5cqw/1.35 "Noto Serif TC Sub",serif}
+.pv-book p{margin:0;font:italic 4.5cqw/1.35 "Noto Serif TC Sub","Noto Serif TC",serif}
 .pv-book b{display:block;font:900 14cqw/1.2 "Noto Serif TC Sub",serif;letter-spacing:.03em;margin-top:2.2cqw}
 .pv-txt{padding:18px 22px 22px}.pv-txt h2{font-size:28px;margin:0 0 4px;color:#143f38}.pv-txt h2::after{content:none!important;display:none!important}
 .pv-txt i{display:block;font-size:16px;line-height:1.5}.pv-txt p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#4f6a63}
