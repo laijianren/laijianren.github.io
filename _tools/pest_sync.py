@@ -60,7 +60,15 @@ EXTRA = '''
 .pv main img{max-width:100%;border:0;box-shadow:none}
 .pv table{margin:0;font-family:var(--sans)}.pv th,.pv td{background:none;font-family:var(--sans)}
 .pv article header{margin:0}
-.pv .pv-by{font:15px/1.5 var(--sans);margin-top:10px;opacity:.85}
+.pv .pv-by{font:16px/1.5 var(--sans);margin-top:10px;opacity:.85}
+/* 粗體一律用思源宋體（仙人掌古典宋只有一種粗細，瀏覽器硬加粗會粗細不一） */
+.pv b,.pv strong,.pv th,.pv td:first-child,.pv .bar b{font-family:var(--serif)}
+/* 字放大（Lai 2026-12-22：字體可以再大一點） */
+.pv{font-size:18.5px}.pv p{line-height:1.8}
+.pv figure h2+p,.pv .pair p,.pv .tiles span,.pv .bar span,.pv .bar b,.pv .span,.pv .stage,.pv .steps p,.pv .tw2 p,.pv table{font-size:17.5px}
+.pv .tiles b{font-size:38px}.pv .pair b,.pv .steps b,.pv .nit b{font-size:21px}.pv figure h2,.pv .refs h2{font-size:28px}.pv .sec{font-size:24px}
+.pv .pv-tag,.pv figcaption,.pv .tiles small,.pv .sec em,.pv .hd em,.pv .ax em,.pv td:not(:first-child)::before{font-size:15.5px}
+.pv .refs ul{font-size:15.5px}.pv .cyc .n2{font-size:20px}.pv header p{font-size:20px}
 '''
 MARK = '\n/* 病蟲害知識首頁：書封卡片 */'
 
