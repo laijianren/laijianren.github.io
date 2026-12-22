@@ -12,7 +12,7 @@
     python3 -I _tools/make_fonts.py
 原始字型會下載到 _tools/.fontcache/（不放進 Git）。
 """
-import glob, http.server, json, os, subprocess, sys, tempfile, threading, functools, urllib.request
+import glob, re, time, http.server, json, os, subprocess, sys, tempfile, threading, functools, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE, OUT, CACHE = os.path.join(ROOT, '_site'), os.path.join(ROOT, 'assets/fonts'), os.path.join(ROOT, '_tools/.fontcache')
@@ -121,6 +121,14 @@ def main():
                 "var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Cactus+Classical+Serif&family=Iansui&display=swap';"
                 "document.head.appendChild(l);break;}}})();\n")
     print('fonts.js 涵蓋', len(covered), '個中文字')
+    # 4. 字型網址加上版本號（?v=時間），讓瀏覽器不會繼續用快取裡的舊字型（舊字型少字，會變成別的字體）
+    v = time.strftime('%Y%m%d%H%M')
+    for path in (os.path.join(ROOT, 'assets/style.css'), os.path.join(ROOT, '_layouts/default.html'), os.path.join(ROOT, '_layouts/pest-visual.html')):
+        if not os.path.exists(path): continue
+        t = open(path, encoding='utf-8').read()
+        t = re.sub(r'(\.woff2|fonts\.js)(\?v=\d+)?', lambda m: m.group(1) + '?v=' + v, t)
+        open(path, 'w', encoding='utf-8').write(t)
+    print('字型版本號', v)
 
 
 if __name__ == '__main__':
