@@ -46,6 +46,8 @@ SRC_FIX = [
     ('<p><i>Meloidogyne incognita</i></p><b>根瘤線蟲</b>', '<p><i>Meloidogyne</i> spp.</p><b>根瘤線蟲</b>'),
     ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
 ]
+# 還在等 Lai 看草稿的文章：產生頁面但不公開（Lai 說可以上線後從這裡移除）
+HOLD = {'root-knot-nematode'}
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -190,6 +192,7 @@ def main():
         art = art.replace('台', '臺')
         for i, k in enumerate(KEEP_TAI): art = art.replace(f'\x00{i}\x00', k)
         fm = ('---\nlayout: pest-visual\nsource: library\n'
+              + ('published: false\n' if aid in HOLD else '') +
               f'order: {order}\n'
               f'title: {title}\ncategory: {cat}\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
               f'summary: {summary.replace("台", "臺")}\ncover: {base}{cover}\ncover_sub: "{cover_sub}"\n'
