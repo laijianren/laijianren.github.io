@@ -10,6 +10,8 @@ _data/pest_library.yml 的 version。圖書館刪掉的文章，網站上對應�
 import os, re, shutil, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
+# Lai 2026-12-23：學名用大家熟悉的舊名在前，新名放括號
+OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
 def load_cfg():
@@ -77,8 +79,18 @@ MARK = '\n/* 病蟲害知識首頁：書封卡片 */'
 
 def strip(h): return re.sub(r'<[^>]+>', '', h).strip()
 
+def old_name_first(h):
+    for new, old in OLD_NAME_FIRST.items():
+        both = f'<i>{old}</i>（新名 <i>{new}</i>）'
+        h = h.replace(f'<i>{new}</i>（舊名 <i>{old}</i>）', '\x01')
+        h = re.sub(rf'(</h1><p>)<i>{new}</i>', '\\1\x01', h)   # 文章標題下的學名列出兩個
+        h = h.replace(f'<i>{new}</i>', f'<i>{old}</i>')       # 書封、卡片只放舊名
+        h = h.replace('\x01', both)
+    return h
+
 def main():
     html = open(f'{SRC}/index.html', encoding='utf-8').read()
+    html = old_name_first(html)
     cfg_txt, cfg = load_cfg()
     # CSS
     css = re.search(r'<style>(.*?)</style>', html, re.S).group(1)
