@@ -16,7 +16,8 @@ WORD_FIX = {'轉層性': '穿層滲透性', '孢子囊': '孢囊', '<h2>它花�
 # Lai 2026-12-23：番茄晚疫病「國外的情形」刪掉引用馬鈴薯數字（Haverkort 2008）的列與文獻
 DROP_DOI = {'tomato-late-blight': ['10.1007/s11540-008-9089-y']}
 # Lai 2026-12-23：出處年份對不上（Ristaino 2000 寫不到 2009），先拿掉
-DROP_ROW_TEXT = {'tomato-late-blight': ['2009 年東部番茄大流行']}
+DROP_ROW_TEXT = {'tomato-late-blight': ['2009 年東部番茄大流行'],
+                 'root-knot-nematode': ['根腐線蟲（<i>Pratylenchus</i>）']}   # Lai：根本不像，改比胞囊線蟲
 # Lai 2026-12-23：補上孟氏隱唇瓢蟲（文獻已核對：Rostami 2024, J Econ Entomol 117(4):1406–1417）
 ROSTAMI = '<a href="https://doi.org/10.1093/jee/toae110" target="_blank" rel="noopener">Rostami 2024</a>'
 ADD_TEXT = {'papaya-mealybug': [
@@ -48,6 +49,39 @@ SRC_FIX = [
 ]
 # 還在等 Lai 看草稿的文章：產生頁面但不公開（Lai 說可以上線後從這裡移除）
 HOLD = {'root-knot-nematode'}
+# Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
+COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg')}
+# Lai 2026-12-23：根瘤線蟲「怎麼認」後面加陰門膜紋（會陰花紋）辨識；文獻已讀全文核對
+def _a(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
+_KAUR = _a('https://journals.flvc.org/nematropica/en/article/download/90798/87037', 'Kaur 2016')
+_GARCIA = _a('https://journals.flvc.org/jon/article/download/79890/77155', 'García 2012')
+_EISEN = _a('https://journals.flvc.org/jon/article/download/65230/62898', 'Eisenback 1980')
+PERINEAL_FIG = ('<figure><h2>陰門膜紋怎麼看</h2><p>成熟雌蟲尾端、圍著陰門和肛門的那片角質層紋路，叫陰門膜紋（會陰花紋），是用形態鑑定到種最主要的依據（' + _EISEN + '）。切下雌蟲尾端、清乾淨後在顯微鏡下看。</p>'
+    + '<div class="pv-peri">' + '<div><img src="{{ \'/assets/pests-extra/root-knot-nematode/perineal-inc.svg\' | relative_url }}" alt="南方陰門膜紋示意圖" width="260" height="260" loading="lazy"><p>南方</p></div>' + '<div><img src="{{ \'/assets/pests-extra/root-knot-nematode/perineal-jav.svg\' | relative_url }}" alt="爪哇陰門膜紋示意圖" width="260" height="260" loading="lazy"><p>爪哇</p></div>' + '<div><img src="{{ \'/assets/pests-extra/root-knot-nematode/perineal-are.svg\' | relative_url }}" alt="花生陰門膜紋示意圖" width="260" height="260" loading="lazy"><p>花生</p></div>' + '<div><img src="{{ \'/assets/pests-extra/root-knot-nematode/perineal-hap.svg\' | relative_url }}" alt="北方陰門膜紋示意圖" width="260" height="260" loading="lazy"><p>北方</p></div>' + '</div><p class="pv-peri-note">手繪示意圖，依下表文獻描述繪製，不是實物照片。中央的橫線是陰門，上方小圈是肛門；爪哇的紅線是側線，北方的紅點是刻點。</p>' +
+    '<div class="tw"><table><tr><th>種類</th><th>膜紋特徵</th></tr>'
+    '<tr><td data-h="種類">南方根瘤線蟲（<i>M. incognita</i>）</td><td data-h="膜紋特徵">背弓高、近方形，條紋呈波浪狀、會分叉，看不到側線（' + _KAUR + '）</td></tr>'
+    '<tr><td data-h="種類">爪哇根瘤線蟲（<i>M. javanica</i>）</td><td data-h="膜紋特徵">兩側有明顯的側線，把背面和腹面的條紋分開，側線一直延伸到尾端兩側（' + _KAUR + '）</td></tr>'
+    '<tr><td data-h="種類">花生根瘤線蟲（<i>M. arenaria</i>）</td><td data-h="膜紋特徵">背弓多半偏低、外形圓，條紋平滑或波浪狀，有時在側邊形成「肩膀」；側線通常不明顯（' + _GARCIA + '）</td></tr>'
+    '<tr><td data-h="種類">北方根瘤線蟲（<i>M. hapla</i>）</td><td data-h="膜紋特徵">尾端附近有表皮下的小刻點；背弓有方形和圓形兩種，同一族群裡兩種都會出現（' + _EISEN + '）</td></tr>'
+    '</table></div><figcaption>同一種的膜紋變異很大，也常有中間型，只看膜紋不一定能確定種類，要搭配酵素電泳或分子鑑定（' + _EISEN + '；見第六節）。象耳豆根瘤線蟲的膜紋這次沒有找到可核對的文獻〔檢索〕。來源：列在表內。</figcaption></figure>')
+PERINEAL_REFS = ('<li>Eisenback JD, Hirschmann H, Triantaphyllou AC（1980）。Morphological comparison of <i>Meloidogyne</i> female head structures, perineal patterns, and stylets。Journal of Nematology 12(4): 300–313。' + _a('https://journals.flvc.org/jon/article/download/65230/62898', '連結') + '</li>'
+    '<li>García LE, Sánchez-Puerta MV（2012）。Characterization of a root-knot nematode population of <i>Meloidogyne arenaria</i> from Tupungato (Mendoza, Argentina)。Journal of Nematology 44(3): 291–301。' + _a('https://journals.flvc.org/jon/article/download/79890/77155', '連結') + '</li>'
+    '<li>Kaur S, Kang SS, Dhillon NK, Sharma A（2016）。Detection and characterization of <i>Meloidogyne</i> species associated with pepper in Indian Punjab。Nematropica 46(2): 209–220。' + _a('https://journals.flvc.org/nematropica/en/article/download/90798/87037', '連結') + '</li>')
+_LAURITIS = _a('https://journals.flvc.org/jon/article/download/65468/63136', 'Lauritis 1983')
+CYST_ROW = ('<tr><td data-h="要分辨的對象">胞囊線蟲（<i>Heterodera</i>、<i>Globodera</i>）</td><td data-h="分辨方式">'
+    '膨大的雌蟲會撐破根的表皮、露在根的外面，從白色轉成黃色，最後變成裝滿卵的褐色胞囊（以大豆胞囊線蟲為例，' + _LAURITIS + '）。'
+    '胞囊可能附著在馬鈴薯薯塊上或混在土裡（<a href="https://www.aphia.gov.tw/userfiles/65.pdf" target="_blank" rel="noopener">蔡東纂</a>）。'
+    '根瘤線蟲的雌蟲則埋在瘤裡，要把瘤切開才看得到〔建議〕</td></tr>')
+CYST_REF = '<li>Lauritis JA, Rebois RV, Graney LS（1983）。Development of <i>Heterodera glycines</i> Ichinohe on soybean, <i>Glycine max</i> (L.) Merr., under gnotobiotic conditions。Journal of Nematology 15(2): 272–281。' + _a('https://journals.flvc.org/jon/article/download/65468/63136', '連結') + '</li>'
+# Lai 2026-12-23：「蟲體長什麼樣」加手繪圖，編號只標表格裡有寫的特徵
+def _bimg(k, t, legend):
+    return ('<div><img src="{{ \'/assets/pests-extra/root-knot-nematode/body-' + k + '.svg\' | relative_url }}" alt="' + t + '示意圖" loading="lazy">'
+            '<p>' + t + '</p><ol>' + ''.join(f'<li>{x}</li>' for x in legend) + '</ol></div>')
+BODY_STRIP = ('<div class="pv-body">'
+    + _bimg('j2', '二齡幼蟲', ['口針短，不到 20 µm', '細長蠕蟲形，長通常不超過 500 µm、寬約 15 µm'])
+    + _bimg('female', '雌成蟲', ['頭部尖，口針節球不發達', '腹部膨大成洋梨形，乳白色，0.61 至 0.75 公釐', '會陰部，陰門膜紋就在這裡'])
+    + _bimg('male', '雄成蟲', ['口針節球發達', '線形，0.83 至 0.92 公釐'])
+    + '</div><p class="pv-peri-note">手繪示意圖，依下表描述繪製，三隻不是同一比例，也不是實物照片。</p>')
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -108,6 +142,10 @@ EXTRA = '''
 .pv .tiles b{font-size:44px}.pv .pair b,.pv .steps b,.pv .nit b{font-size:25px}.pv figure h2,.pv .refs h2{font-size:33px}.pv .sec{font-size:29px}.pv .nit p{font-size:22px}.pv .nit strong{font-size:30px}.pv .big{font-size:27px}
 .pv .pv-tag,.pv figcaption,.pv .tiles small,.pv .sec em,.pv .hd em,.pv .ax em,.pv td:not(:first-child)::before{font-size:19px}
 .pv .refs ul{font-size:19px}.pv .cyc .n2{font-size:22px}.pv .cyc .n3{font-size:24px}.pv header p{font-size:24px}
+.pv .pv-peri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 4px}.pv .pv-peri img{width:100%;height:auto;display:block}.pv .pv-peri p{text-align:center;margin:6px 0 0;font-weight:700;font-family:var(--serif)}.pv .pv-body{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:12px;margin:16px 0 4px;align-items:start}.pv .pv-body img{width:100%;height:auto;display:block}.pv .pv-body>div>p{text-align:center;margin:6px 0 2px;font-weight:700;font-family:var(--serif)}.pv .pv-body ol{margin:0;padding-left:1.4em;font-size:19px;line-height:1.5}.pv .pv-body ol li::marker{color:#a23b2a;font-weight:700}
+@container(max-width:700px){.pv .pv-body{grid-template-columns:minmax(0,1fr)}.pv .pv-body img{max-width:420px;margin:auto}}
+.pv .pv-peri-note{font-size:19px;color:#6b6257;margin-bottom:12px}
+@container(max-width:560px){.pv .pv-peri{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 標題區文字不壓到右邊的插圖 */
 @media(min-width:960px){.pv article header>p,.pv article header h1{max-width:calc(100% + max(20px,50vw - 470px) - 540px)}}
 @media(min-width:621px) and (max-width:959px){.pv article header{background:linear-gradient(var(--h) 40%,#0000 58%),var(--im) 50% 100%/440px auto no-repeat var(--h);padding-bottom:300px}}.pv .pv-by{font-size:19px}.pv .bar{grid-template-columns:12em 1fr}
@@ -148,6 +186,27 @@ def main():
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
         for a_, b_ in PRONOUN_FIX.get(aid, []): art = art.replace(a_, b_)
+        if aid == 'root-knot-nematode' and 'pv-body' not in art:
+            i = art.find('<h2>蟲體長什麼樣</h2>')
+            if i > 0:
+                j = art.find('<div class="tw">', i); art = art[:j] + BODY_STRIP + art[j:]
+        if aid == 'root-knot-nematode' and '胞囊線蟲（' not in art:
+            k = art.find('<tr><td data-h="要分辨的對象">豆科的根瘤菌根瘤')
+            if k > 0: art = art[:k] + CYST_ROW + art[k:]
+            k = art.find('<li>Liang')
+            if k < 0: k = art.find('<li>Meloidogyne') 
+            m3 = re.search(r'<li>(?=[M-Z])', art[art.find('<h2>參考文獻'):])
+            if m3:
+                k = art.find('<h2>參考文獻') + m3.start(); art = art[:k] + CYST_REF + art[k:]
+        if aid == 'root-knot-nematode' and '陰門膜紋怎麼看' not in art:
+            i = art.find('<h2>怎麼和別的瘤分辨')
+            if i > 0:
+                a = art.rfind('<figure', 0, i); art = art[:a] + PERINEAL_FIG + art[a:]
+            m2 = re.search(r'(<h2>參考文獻</h2>.*?<ul[^>]*>)', art, re.S)
+            if m2:
+                e_g, kaur = PERINEAL_REFS.rsplit('<li>Kaur', 1)
+                rest = art[m2.end():]; j = rest.find('</li>') + 5   # Kaur 排在 Jones 後面
+                art = art[:m2.end()] + e_g + rest[:j] + '<li>Kaur' + kaur + rest[j:]
         for old, _, new in ADD_TEXT.get(aid, []):
             if old in art and new not in art: art = art.replace(old, new, 1)
         for head, repl in DROP_FIG.get(aid, []):
@@ -183,6 +242,10 @@ def main():
         for f in imgs:
             shutil.copy(f'{SRC}/{f}', ROOT + base + f)
             art = art.replace(f'"{f}"', f'"{{{{ \'{base}{f}\' | relative_url }}}}"').replace(f'url({f})', f'url({{{{ \'{base}{f}\' | relative_url }}}})')
+        if slug in COVER_OVERRIDE and cover:
+            src, newname = COVER_OVERRIDE[slug]
+            shutil.copy(f'{ROOT}/{src}', ROOT + base + newname)
+            art = art.replace(base + cover, base + newname); cover = newname
         art = art.replace('<a href="#home">回首頁</a>', '<a href="{{ \'/pests/\' | relative_url }}">← 病蟲害知識</a>')
         art = art.replace('class="cards"', 'class="pv-grid"').replace('class="tag"', 'class="pv-tag"')
         art = re.sub(r'<p class="full">.*?</p>', '', art, flags=re.S)
