@@ -15,6 +15,8 @@ SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
 WORD_FIX = {'轉層性': '穿層滲透性'}
 # Lai 2026-12-23：番茄晚疫病「國外的情形」刪掉引用馬鈴薯數字（Haverkort 2008）的列與文獻
 DROP_DOI = {'tomato-late-blight': ['10.1007/s11540-008-9089-y']}
+# Lai 2026-12-23：出處年份對不上（Ristaino 2000 寫不到 2009），先拿掉
+DROP_ROW_TEXT = {'tomato-late-blight': ['2009 年東部番茄大流行']}
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -113,6 +115,8 @@ def main():
     order = 0
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
+        for t in DROP_ROW_TEXT.get(aid, []):
+            art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(t) + r'.*?</tr>', '', art, flags=re.S)
         for doi in DROP_DOI.get(aid, []):
             art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(doi) + r'.*?</tr>', '', art, flags=re.S)
             art = re.sub(r'<li>(?:(?!</li>).)*' + re.escape(doi) + r'.*?</li>', '', art, flags=re.S)
