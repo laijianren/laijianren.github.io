@@ -40,6 +40,12 @@ PRONOUN_FIX = {'papaya-mealybug': [
     ('<p>它可能原產於墨西哥', '<p>木瓜秀粉介殼蟲可能原產於墨西哥'),
     ('才正式命名。它在當地並不嚴重', '才正式命名。在原產地並不嚴重'),
 ]}
+# Lai 2026-12-23：根瘤線蟲講的是整個屬，學名寫 Meloidogyne spp.
+SRC_FIX = [
+    ('<h1>根瘤線蟲</h1><p><i>Meloidogyne incognita</i> 等六種（台灣紀錄）', '<h1>根瘤線蟲</h1><p><i>Meloidogyne</i> spp. 等六種（台灣紀錄）'),
+    ('<p><i>Meloidogyne incognita</i></p><b>根瘤線蟲</b>', '<p><i>Meloidogyne</i> spp.</p><b>根瘤線蟲</b>'),
+    ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
+]
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -122,6 +128,7 @@ def old_name_first(h):
 
 def main():
     html = open(f'{SRC}/index.html', encoding='utf-8').read()
+    for a_, b_ in SRC_FIX: html = html.replace(a_, b_)
     html = old_name_first(html)
     for a, b in WORD_FIX.items(): html = html.replace(a, b)
     cfg_txt, cfg = load_cfg()
