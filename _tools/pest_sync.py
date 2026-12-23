@@ -11,6 +11,8 @@ import os, re, shutil, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
 # Lai 2026-12-23：學名用大家熟悉的舊名在前，新名放括號
+# Lai 2026-12-23：用語統一
+WORD_FIX = {'轉層性': '穿層滲透性'}
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -94,6 +96,7 @@ def old_name_first(h):
 def main():
     html = open(f'{SRC}/index.html', encoding='utf-8').read()
     html = old_name_first(html)
+    for a, b in WORD_FIX.items(): html = html.replace(a, b)
     cfg_txt, cfg = load_cfg()
     # CSS
     css = re.search(r'<style>(.*?)</style>', html, re.S).group(1)
