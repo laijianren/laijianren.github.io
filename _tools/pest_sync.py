@@ -10,13 +10,52 @@ _data/pest_library.yml 的 version。圖書館刪掉的文章，網站上對應�
 import os, re, shutil, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
-KEEP_TAI = ['台灣檬果病害之發生現況']   # 論文原標題，保留原字
+# Lai 2026-12-23：學名用大家熟悉的舊名在前，新名放括號
+# Lai 2026-12-23：用語統一
+WORD_FIX = {'轉層性': '穿層滲透性', '孢子囊': '孢囊', '<h2>它花了多久傳到臺灣': '<h2>花了多久傳到臺灣', '<h2>它花了多久傳到台灣': '<h2>花了多久傳到台灣'}
+# Lai 2026-12-23：番茄晚疫病「國外的情形」刪掉引用馬鈴薯數字（Haverkort 2008）的列與文獻
+DROP_DOI = {'tomato-late-blight': ['10.1007/s11540-008-9089-y']}
+# Lai 2026-12-23：出處年份對不上（Ristaino 2000 寫不到 2009），先拿掉
+DROP_ROW_TEXT = {'tomato-late-blight': ['2009 年東部番茄大流行']}
+# Lai 2026-12-23：補上孟氏隱唇瓢蟲（文獻已核對：Rostami 2024, J Econ Entomol 117(4):1406–1417）
+ROSTAMI = '<a href="https://doi.org/10.1093/jee/toae110" target="_blank" rel="noopener">Rostami 2024</a>'
+ADD_TEXT = {'papaya-mealybug': [
+    ('捕食性天敵可用基徵草蛉和瓢蟲（', None,
+     '捕食性天敵可用基徵草蛉和瓢蟲，例如專吃粉介殼蟲的孟氏隱唇瓢蟲（<i>Cryptolaemus montrouzieri</i>），實驗室試驗中幼蟲和成蟲在 22 至 35°C 都會捕食木瓜秀粉介殼蟲，35°C 吃得最多，田間效果還需要驗證（' + ROSTAMI + '）（'),
+    ('<li>Sugawara Y', None,
+     '<li>Rostami E, Huang DL, Shi MZ, Zheng LZ, Li JY, Madadi H, Fu JW（2024）。Functional response and predation rate of <i>Cryptolaemus montrouzieri</i> to <i>Paracoccus marginatus</i> at different temperatures。Journal of Economic Entomology 117(4): 1406–1417。<a href="https://doi.org/10.1093/jee/toae110" target="_blank" rel="noopener">連結</a></li><li>Sugawara Y'),
+]}
+# Lai 2026-12-23：木瓜秀粉介殼蟲的用藥表不放（網站用藥圖表已有木瓜害蟲核准藥劑），改放連結；只被這兩格引用的文獻一起拿掉
+DROP_FIG = {'papaya-mealybug': [
+    ('木瓜上的粉介殼蟲用藥', '<figure class="w"><h2>用藥請看用藥圖表</h2><p>木瓜害蟲的核准藥劑整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">用藥圖表・木瓜</a>。用藥前請再到<a href="https://pesticide.aphia.gov.tw/" target="_blank" rel="noopener">農藥資訊服務網</a>確認現行登記與安全採收期。</p></figure>'),
+    ('舊資料的用藥不要照抄', ''),
+]}
+# Lai 2026-12-23：木瓜秀粉介殼蟲文中不用「它」
+PRONOUN_FIX = {'papaya-mealybug': [
+    ('<h2>多少度最適合它，各家說法不同', '<h2>最適溫度多少，各家說法不同'),
+    ('。它寄生 2 齡若蟲到雌成蟲', '。這種蜂寄生 2 齡若蟲到雌成蟲'),
+    ('三種寄生蜂競爭時，它單獨或共同存在', '三種寄生蜂競爭時，木瓜抑蝨跳小蜂單獨或共同存在'),
+    ('手冊仍把它列為木瓜主要害蟲', '手冊仍把木瓜秀粉介殼蟲列為木瓜主要害蟲'),
+    ('138 個樣本全部是它', '138 個樣本全部是木瓜秀粉介殼蟲'),
+    ('<p>它可能原產於墨西哥', '<p>木瓜秀粉介殼蟲可能原產於墨西哥'),
+    ('才正式命名。它在當地並不嚴重', '才正式命名。在原產地並不嚴重'),
+]}
+# Lai 2026-12-23：根瘤線蟲講的是整個屬，學名寫 Meloidogyne spp.
+SRC_FIX = [
+    ('<h1>根瘤線蟲</h1><p><i>Meloidogyne incognita</i> 等六種（台灣紀錄）', '<h1>根瘤線蟲</h1><p><i>Meloidogyne</i> spp. 等六種（台灣紀錄）'),
+    ('<p><i>Meloidogyne incognita</i></p><b>根瘤線蟲</b>', '<p><i>Meloidogyne</i> spp.</p><b>根瘤線蟲</b>'),
+    ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
+]
+# 還在等 Lai 看草稿的文章：產生頁面但不公開（Lai 說可以上線後從這裡移除）
+HOLD = {'root-knot-nematode'}
+OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
+KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
 def load_cfg():
     txt = open(f'{ROOT}/_data/pest_library.yml', encoding='utf-8').read()
     arts = {}
-    for k, slug, crops, summ in re.findall(r'^\s+([\w-]+): \{ slug: ([\w-]+), crops: \[([^\]]*)\](?:, summary: ([^}]*?))? \}', txt, re.M):
-        arts[k] = (slug, [c.strip() for c in crops.split(',') if c.strip()], summ.strip())
+    for k, slug, crops, cat, summ in re.findall(r'^\s+([\w-]+): \{ slug: ([\w-]+), crops: \[([^\]]*)\](?:, category: ([^,}]+?))?(?:, summary: ([^}]*?))? \}', txt, re.M):
+        arts[k] = (slug, [c.strip() for c in crops.split(',') if c.strip()], cat.strip() or '病害', summ.strip())
     return txt, arts
 
 def scope_sel(s):
@@ -68,7 +107,10 @@ EXTRA = '''
 .pv figure h2+p,.pv .pair p,.pv .tiles span,.pv .bar span,.pv .bar b,.pv .span,.pv .stage,.pv .steps p,.pv .tw2 p,.pv table,.pv .cyc .n2{font-size:22px}
 .pv .tiles b{font-size:44px}.pv .pair b,.pv .steps b,.pv .nit b{font-size:25px}.pv figure h2,.pv .refs h2{font-size:33px}.pv .sec{font-size:29px}.pv .nit p{font-size:22px}.pv .nit strong{font-size:30px}.pv .big{font-size:27px}
 .pv .pv-tag,.pv figcaption,.pv .tiles small,.pv .sec em,.pv .hd em,.pv .ax em,.pv td:not(:first-child)::before{font-size:19px}
-.pv .refs ul{font-size:19px}.pv .cyc .n2{font-size:22px}.pv .cyc .n3{font-size:24px}.pv header p{font-size:24px}.pv .pv-by{font-size:19px}.pv .bar{grid-template-columns:12em 1fr}
+.pv .refs ul{font-size:19px}.pv .cyc .n2{font-size:22px}.pv .cyc .n3{font-size:24px}.pv header p{font-size:24px}
+/* 標題區文字不壓到右邊的插圖 */
+@media(min-width:960px){.pv article header>p,.pv article header h1{max-width:calc(100% + max(20px,50vw - 470px) - 540px)}}
+@media(min-width:621px) and (max-width:959px){.pv article header{background:linear-gradient(var(--h) 40%,#0000 58%),var(--im) 50% 100%/440px auto no-repeat var(--h);padding-bottom:300px}}.pv .pv-by{font-size:19px}.pv .bar{grid-template-columns:12em 1fr}
 /* 字變大後改成一欄，數字卡片放寬，避免擠成好幾行 */
 .pv .pv-grid{grid-template-columns:minmax(0,1fr)}.pv .tiles{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.pv .tiles b{font-size:38px;white-space:nowrap}
 @container(max-width:480px){.pv .tiles{grid-template-columns:1fr}}
@@ -77,8 +119,20 @@ MARK = '\n/* 病蟲害知識首頁：書封卡片 */'
 
 def strip(h): return re.sub(r'<[^>]+>', '', h).strip()
 
+def old_name_first(h):
+    for new, old in OLD_NAME_FIRST.items():
+        both = f'<i>{old}</i>（新名 <i>{new}</i>）'
+        h = h.replace(f'<i>{new}</i>（舊名 <i>{old}</i>）', '\x01')
+        h = re.sub(rf'(</h1><p>)<i>{new}</i>', '\\1\x01', h)   # 文章標題下的學名列出兩個
+        h = h.replace(f'<i>{new}</i>', f'<i>{old}</i>')       # 書封、卡片只放舊名
+        h = h.replace('\x01', both)
+    return h
+
 def main():
     html = open(f'{SRC}/index.html', encoding='utf-8').read()
+    for a_, b_ in SRC_FIX: html = html.replace(a_, b_)
+    html = old_name_first(html)
+    for a, b in WORD_FIX.items(): html = html.replace(a, b)
     cfg_txt, cfg = load_cfg()
     # CSS
     css = re.search(r'<style>(.*?)</style>', html, re.S).group(1)
@@ -90,9 +144,27 @@ def main():
     # 首頁卡片的說明文字
     cards = {m.group(1): m.group(2) for m in re.finditer(r'<a class="card [^"]*" href="#([\w-]+)">(.*?)</a>', html, re.S)}
     done = set()
+    order = 0
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
-        slug, crops, summ = cfg.get(aid, (aid, None, ''))
+        for a_, b_ in PRONOUN_FIX.get(aid, []): art = art.replace(a_, b_)
+        for old, _, new in ADD_TEXT.get(aid, []):
+            if old in art and new not in art: art = art.replace(old, new, 1)
+        for head, repl in DROP_FIG.get(aid, []):
+            i = art.find('<h2>' + head)
+            if i < 0: continue
+            a = art.rfind('<figure', 0, i); b = art.find('</figure>', i) + 9
+            gone = art[a:b]; art = art[:a] + repl + art[b:]
+            for h in set(re.findall(r'href="([^"]+)"', gone)):   # 只剩參考文獻在引用的就拿掉
+                if art.count(f'href="{h}"') == 1:
+                    art = re.sub(r'<li>(?:(?!</li>).)*href="' + re.escape(h) + r'".*?</li>', '', art, flags=re.S)
+        for t in DROP_ROW_TEXT.get(aid, []):
+            art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(t) + r'.*?</tr>', '', art, flags=re.S)
+        for doi in DROP_DOI.get(aid, []):
+            art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(doi) + r'.*?</tr>', '', art, flags=re.S)
+            art = re.sub(r'<li>(?:(?!</li>).)*' + re.escape(doi) + r'.*?</li>', '', art, flags=re.S)
+        order += 1
+        slug, crops, cat, summ = cfg.get(aid, (aid, None, '病害', ''))
         title = strip(re.search(r'<h1>(.*?)</h1>', art, re.S).group(1))
         if crops is None: crops = [title[:2]]
         card = cards.get(aid, '')
@@ -120,7 +192,9 @@ def main():
         art = art.replace('台', '臺')
         for i, k in enumerate(KEEP_TAI): art = art.replace(f'\x00{i}\x00', k)
         fm = ('---\nlayout: pest-visual\nsource: library\n'
-              f'title: {title}\ncategory: 病害\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
+              + ('published: false\n' if aid in HOLD else '') +
+              f'order: {order}\n'
+              f'title: {title}\ncategory: {cat}\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
               f'summary: {summary.replace("台", "臺")}\ncover: {base}{cover}\ncover_sub: "{cover_sub}"\n'
               f'description: {title}圖解：{summary.replace("台", "臺")}\n---\n')
         open(f'{ROOT}/_pests/{slug}.html', 'w', encoding='utf-8').write(fm + '<div class="pv">\n<article>' + art + '</article>\n</div>\n')
