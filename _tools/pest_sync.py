@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]; VERSION = sys.argv[2] if len(sys.argv) > 2 else None
 # Lai 2026-12-23：學名用大家熟悉的舊名在前，新名放括號
 # Lai 2026-12-23：用語統一
-WORD_FIX = {'轉層性': '穿層滲透性'}
+WORD_FIX = {'轉層性': '穿層滲透性', '孢子囊': '孢囊'}
 # Lai 2026-12-23：番茄晚疫病「國外的情形」刪掉引用馬鈴薯數字（Haverkort 2008）的列與文獻
 DROP_DOI = {'tomato-late-blight': ['10.1007/s11540-008-9089-y']}
 # Lai 2026-12-23：出處年份對不上（Ristaino 2000 寫不到 2009），先拿掉
