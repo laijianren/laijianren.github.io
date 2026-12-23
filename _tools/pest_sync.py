@@ -4,7 +4,10 @@
 用法：先把圖書館的 index.html 和所有圖片存到同一個資料夾（例如 /tmp/library/），再執行
     python3 -I _tools/pest_sync.py /tmp/library [圖書館版本]
 會更新：_pests/<網址名>.html、assets/pests/<網址名>/、assets/pest-visual.css 上半部、
-_data/pest_library.yml 的 version。圖書館刪掉的文章，網站上對應的頁面也會刪掉。
+_data/pest_library.yml 的 version。
+來源可以只交部分文章（2026-12-23 起改由「文獻交稿區」交稿）：只更新交來的文章，
+沒交來的已上線文章完全不動、不會刪除；樣式只補上新出現的規則，不覆蓋原有的。
+要刪除文章請直接刪 _pests/<網址名>.html 和 assets/pests/<網址名>/。
 規則：台→臺（論文原標題不改）、拿掉 claude.ai 連結、加署名「植物診療師 Lai 整理・文獻圖解」。
 """
 import os, re, shutil, sys, glob
@@ -48,7 +51,10 @@ SRC_FIX = [
     ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
 ]
 # 還在等 Lai 看草稿的文章：產生頁面但不公開（Lai 說可以上線後從這裡移除）
-HOLD = {'root-knot-nematode'}
+HOLD = set()
+# Lai 2026-12-23：「根瘤線蟲」總論不再上線，改由象耳豆根瘤線蟲、南方根瘤線蟲兩篇取代；來源裡就算還有也跳過
+# （先前畫的陰門膜紋、蟲體圖留在 assets/pests-extra/root-knot-nematode/，新稿可再取用）
+SKIP = {'root-knot-nematode'}
 # Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
 COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg')}
 # Lai 2026-12-23：根瘤線蟲「怎麼認」後面加陰門膜紋（會陰花紋）辨識；文獻已讀全文核對
@@ -155,6 +161,25 @@ EXTRA = '''
 '''
 MARK = '\n/* 病蟲害知識首頁：書封卡片 */'
 
+def cfg_slugs(cfg): return {v[0] for k, v in cfg.items() if k not in SKIP}
+
+def css_blocks(css):
+    """把 CSS 切成最外層的規則區塊（含 @media 整塊）。"""
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(css):
+        if ch == '{': depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0: out.append(css[start:i + 1].strip()); start = i + 1
+    return [b for b in out if b]
+
+def front(slug):
+    """讀已上線頁面的 front matter（來源沒給卡片資料時沿用）。"""
+    f = f'{ROOT}/_pests/{slug}.html'
+    if not os.path.exists(f): return {}
+    t = open(f, encoding='utf-8').read().split('---', 2)[1]
+    return dict(re.findall(r'^(\w+): ?(.*)$', t, re.M))
+
 def strip(h): return re.sub(r'<[^>]+>', '', h).strip()
 
 def old_name_first(h):
@@ -177,14 +202,20 @@ def main():
     scoped = scope(css)
     scoped = re.sub(r'--serif:[^;]*;--sans:[^;}]*', '--serif:"Noto Serif TC Sub","Noto Serif TC","Songti TC",serif;--sans:"Cactus Classical Serif Sub","Cactus Classical Serif","Noto Serif TC Sub",serif', scoped, count=1)
     cpath = f'{ROOT}/assets/pest-visual.css'
-    tail = open(cpath, encoding='utf-8').read().split(MARK, 1)[1]
-    open(cpath, 'w', encoding='utf-8').write('/* 病蟲害知識圖解文章的樣式（來自 Lai 的「植物病害文獻圖書館」，由 _tools/pest_sync.py 產生），只作用在 .pv 裡面 */\n' + scoped + EXTRA + MARK + tail)
+    head, tail = open(cpath, encoding='utf-8').read().split(MARK, 1)
+    old = head.split('\n', 1)[1].split('\n/* 網站整合：蓋掉網站共用樣式 */', 1)[0] if head.startswith('/*') else ''
+    if old.strip():   # 只交部分文章時，原有樣式保留，只補上新出現的規則
+        have = set(css_blocks(old))
+        scoped = old + ''.join(b for b in css_blocks(scoped) if b not in have)
+    open(cpath, 'w', encoding='utf-8').write('/* 病蟲害知識圖解文章的樣式（來自 Lai 的文獻圖書館／交稿區，由 _tools/pest_sync.py 產生），只作用在 .pv 裡面 */\n' + scoped + EXTRA + MARK + tail)
     # 首頁卡片的說明文字
     cards = {m.group(1): m.group(2) for m in re.finditer(r'<a class="card [^"]*" href="#([\w-]+)">(.*?)</a>', html, re.S)}
     done = set()
-    order = 0
+    orders = [int(front(os.path.basename(f)[:-5]).get('order', 0) or 0) for f in glob.glob(f'{ROOT}/_pests/*.html')]
+    next_order = max(orders + [0])
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
+        if aid in SKIP: print('跳過', aid); continue
         for a_, b_ in PRONOUN_FIX.get(aid, []): art = art.replace(a_, b_)
         if aid == 'root-knot-nematode' and 'pv-body' not in art:
             i = art.find('<h2>蟲體長什麼樣</h2>')
@@ -222,8 +253,10 @@ def main():
         for doi in DROP_DOI.get(aid, []):
             art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(doi) + r'.*?</tr>', '', art, flags=re.S)
             art = re.sub(r'<li>(?:(?!</li>).)*' + re.escape(doi) + r'.*?</li>', '', art, flags=re.S)
-        order += 1
         slug, crops, cat, summ = cfg.get(aid, (aid, None, '病害', ''))
+        old_fm = front(slug)
+        if old_fm.get('order'): order = int(old_fm['order'])   # 已上線的文章維持原本順序
+        else: next_order += 1; order = next_order
         title = strip(re.search(r'<h1>(.*?)</h1>', art, re.S).group(1))
         if crops is None: crops = [title[:2]]
         card = cards.get(aid, '')
@@ -231,8 +264,9 @@ def main():
         if summ: summary = summ
         if summary and not summary.endswith('。'): summary += '。'
         cover_sub = re.search(r'<div aria-hidden="true"><p>(.*?)</p>', card, re.S)
-        cover_sub = cover_sub.group(1) if cover_sub else ''
-        pathogens = [strip(x) for x in re.findall(r'<i>(.*?)</i>', re.search(r'<div class="txt">(.*?)</div>', card, re.S).group(1))] if card else []
+        cover_sub = cover_sub.group(1) if cover_sub else old_fm.get('cover_sub', '').strip('"')
+        pathogens = [strip(x) for x in re.findall(r'<i>(.*?)</i>', re.search(r'<div class="txt">(.*?)</div>', card, re.S).group(1))] if card else [x for x in old_fm.get('pathogen', '').split('、') if x]
+        if not summary and old_fm.get('summary'): summary = old_fm['summary']
         imgs = sorted(set(re.findall(r'(?:src|href)="([\w.-]+\.(?:jpg|jpeg|png|webp|svg))"', art) + re.findall(r'url\(([\w.-]+\.(?:jpg|jpeg|png|webp))\)', art)))
         cover = re.search(r'--im:url\(([\w.-]+)\)', art)
         cover = cover.group(1) if cover else (imgs[0] if imgs else '')
@@ -262,10 +296,8 @@ def main():
               f'description: {title}圖解：{summary.replace("台", "臺")}\n---\n')
         open(f'{ROOT}/_pests/{slug}.html', 'w', encoding='utf-8').write(fm + '<div class="pv">\n<article>' + art + '</article>\n</div>\n')
         done.add(slug); print('更新', slug, title)
-    for f in glob.glob(f'{ROOT}/_pests/*.html'):
-        slug = os.path.basename(f)[:-5]
-        if slug not in done and 'source: library' in open(f, encoding='utf-8').read():
-            os.remove(f); shutil.rmtree(f'{ROOT}/assets/pests/{slug}', ignore_errors=True); print('刪除', slug)
+    for slug in sorted(cfg_slugs(cfg) - done):
+        if os.path.exists(f'{ROOT}/_pests/{slug}.html'): print('這次沒交，維持不動', slug)
     if VERSION:
         open(f'{ROOT}/_data/pest_library.yml', 'w', encoding='utf-8').write(re.sub(r'^version: \S+', f'version: {VERSION}', cfg_txt, count=1, flags=re.M))
 

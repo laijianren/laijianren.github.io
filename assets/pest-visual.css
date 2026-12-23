@@ -1,4 +1,4 @@
-/* 病蟲害知識圖解文章的樣式（來自 Lai 的「植物病害文獻圖書館」，由 _tools/pest_sync.py 產生），只作用在 .pv 裡面 */
+/* 病蟲害知識圖解文章的樣式（來自 Lai 的文獻圖書館／交稿區，由 _tools/pest_sync.py 產生），只作用在 .pv 裡面 */
 .pv{color-scheme:light;--bg:#fffdf8;--ink:#143f38;--mut:#4f6a63;--line:#143f3822;--on:#c4452f;--r:#e2603f;--b:#14746a;--q:#f3b64c;--g:#14746a;--soft:#fffdf8;--edge:#143f3866;
 --serif:"Noto Serif TC Sub","Noto Serif TC","Songti TC",serif;--sans:"Cactus Classical Serif Sub","Cactus Classical Serif","Noto Serif TC Sub",serif}
 .pv{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
