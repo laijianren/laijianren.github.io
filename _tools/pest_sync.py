@@ -17,6 +17,14 @@ WORD_FIX = {'轉層性': '穿層滲透性', '孢子囊': '孢囊'}
 DROP_DOI = {'tomato-late-blight': ['10.1007/s11540-008-9089-y']}
 # Lai 2026-12-23：出處年份對不上（Ristaino 2000 寫不到 2009），先拿掉
 DROP_ROW_TEXT = {'tomato-late-blight': ['2009 年東部番茄大流行']}
+# Lai 2026-12-23：補上孟氏隱唇瓢蟲（文獻已核對：Rostami 2024, J Econ Entomol 117(4):1406–1417）
+ROSTAMI = '<a href="https://doi.org/10.1093/jee/toae110" target="_blank" rel="noopener">Rostami 2024</a>'
+ADD_TEXT = {'papaya-mealybug': [
+    ('捕食性天敵可用基徵草蛉和瓢蟲（', None,
+     '捕食性天敵可用基徵草蛉和瓢蟲，例如專吃粉介殼蟲的孟氏隱唇瓢蟲（<i>Cryptolaemus montrouzieri</i>），實驗室試驗中幼蟲和成蟲在 22 至 35°C 都會捕食木瓜秀粉介殼蟲，35°C 吃得最多，田間效果還需要驗證（' + ROSTAMI + '）（'),
+    ('<li>Sugawara Y', None,
+     '<li>Rostami E, Huang DL, Shi MZ, Zheng LZ, Li JY, Madadi H, Fu JW（2024）。Functional response and predation rate of <i>Cryptolaemus montrouzieri</i> to <i>Paracoccus marginatus</i> at different temperatures。Journal of Economic Entomology 117(4): 1406–1417。<a href="https://doi.org/10.1093/jee/toae110" target="_blank" rel="noopener">連結</a></li><li>Sugawara Y'),
+]}
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -115,6 +123,8 @@ def main():
     order = 0
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
+        for old, _, new in ADD_TEXT.get(aid, []):
+            if old in art and new not in art: art = art.replace(old, new, 1)
         for t in DROP_ROW_TEXT.get(aid, []):
             art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(t) + r'.*?</tr>', '', art, flags=re.S)
         for doi in DROP_DOI.get(aid, []):
