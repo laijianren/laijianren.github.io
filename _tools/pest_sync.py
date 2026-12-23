@@ -30,6 +30,16 @@ DROP_FIG = {'papaya-mealybug': [
     ('木瓜上的粉介殼蟲用藥', '<figure class="w"><h2>用藥請看用藥圖表</h2><p>木瓜害蟲的核准藥劑整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">用藥圖表・木瓜</a>。用藥前請再到<a href="https://pesticide.aphia.gov.tw/" target="_blank" rel="noopener">農藥資訊服務網</a>確認現行登記與安全採收期。</p></figure>'),
     ('舊資料的用藥不要照抄', ''),
 ]}
+# Lai 2026-12-23：木瓜秀粉介殼蟲文中不用「它」
+PRONOUN_FIX = {'papaya-mealybug': [
+    ('<h2>多少度最適合它，各家說法不同', '<h2>最適溫度多少，各家說法不同'),
+    ('。它寄生 2 齡若蟲到雌成蟲', '。這種蜂寄生 2 齡若蟲到雌成蟲'),
+    ('三種寄生蜂競爭時，它單獨或共同存在', '三種寄生蜂競爭時，木瓜抑蝨跳小蜂單獨或共同存在'),
+    ('手冊仍把它列為木瓜主要害蟲', '手冊仍把木瓜秀粉介殼蟲列為木瓜主要害蟲'),
+    ('138 個樣本全部是它', '138 個樣本全部是木瓜秀粉介殼蟲'),
+    ('<p>它可能原產於墨西哥', '<p>木瓜秀粉介殼蟲可能原產於墨西哥'),
+    ('才正式命名。它在當地並不嚴重', '才正式命名。在原產地並不嚴重'),
+]}
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -128,6 +138,7 @@ def main():
     order = 0
     for m in re.finditer(r'<article id="p-([\w-]+)" hidden>(.*?)</article>', html, re.S):
         aid, art = m.group(1), m.group(2)
+        for a_, b_ in PRONOUN_FIX.get(aid, []): art = art.replace(a_, b_)
         for old, _, new in ADD_TEXT.get(aid, []):
             if old in art and new not in art: art = art.replace(old, new, 1)
         for head, repl in DROP_FIG.get(aid, []):
