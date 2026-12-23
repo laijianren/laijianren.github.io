@@ -25,6 +25,11 @@ ADD_TEXT = {'papaya-mealybug': [
     ('<li>Sugawara Y', None,
      '<li>Rostami E, Huang DL, Shi MZ, Zheng LZ, Li JY, Madadi H, Fu JW（2024）。Functional response and predation rate of <i>Cryptolaemus montrouzieri</i> to <i>Paracoccus marginatus</i> at different temperatures。Journal of Economic Entomology 117(4): 1406–1417。<a href="https://doi.org/10.1093/jee/toae110" target="_blank" rel="noopener">連結</a></li><li>Sugawara Y'),
 ]}
+# Lai 2026-12-23：木瓜秀粉介殼蟲的用藥表不放（網站用藥圖表已有木瓜害蟲核准藥劑），改放連結；只被這兩格引用的文獻一起拿掉
+DROP_FIG = {'papaya-mealybug': [
+    ('木瓜上的粉介殼蟲用藥', '<figure class="w"><h2>用藥請看用藥圖表</h2><p>木瓜害蟲的核准藥劑整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">用藥圖表・木瓜</a>。用藥前請再到<a href="https://pesticide.aphia.gov.tw/" target="_blank" rel="noopener">農藥資訊服務網</a>確認現行登記與安全採收期。</p></figure>'),
+    ('舊資料的用藥不要照抄', ''),
+]}
 OLD_NAME_FIRST = {'Mycosarcoma maydis': 'Ustilago maydis'}
 KEEP_TAI = ['台灣檬果病害之發生現況', '台灣作物線蟲病害之發生及其綜合防治', '台灣作物病蟲害綜合管理研討會專刊']   # 論文原標題，保留原字
 
@@ -125,6 +130,14 @@ def main():
         aid, art = m.group(1), m.group(2)
         for old, _, new in ADD_TEXT.get(aid, []):
             if old in art and new not in art: art = art.replace(old, new, 1)
+        for head, repl in DROP_FIG.get(aid, []):
+            i = art.find('<h2>' + head)
+            if i < 0: continue
+            a = art.rfind('<figure', 0, i); b = art.find('</figure>', i) + 9
+            gone = art[a:b]; art = art[:a] + repl + art[b:]
+            for h in set(re.findall(r'href="([^"]+)"', gone)):   # 只剩參考文獻在引用的就拿掉
+                if art.count(f'href="{h}"') == 1:
+                    art = re.sub(r'<li>(?:(?!</li>).)*href="' + re.escape(h) + r'".*?</li>', '', art, flags=re.S)
         for t in DROP_ROW_TEXT.get(aid, []):
             art = re.sub(r'<tr>(?:(?!</tr>).)*' + re.escape(t) + r'.*?</tr>', '', art, flags=re.S)
         for doi in DROP_DOI.get(aid, []):
