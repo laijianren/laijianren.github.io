@@ -70,7 +70,10 @@ EXTRA = '''
 .pv figure h2+p,.pv .pair p,.pv .tiles span,.pv .bar span,.pv .bar b,.pv .span,.pv .stage,.pv .steps p,.pv .tw2 p,.pv table,.pv .cyc .n2{font-size:22px}
 .pv .tiles b{font-size:44px}.pv .pair b,.pv .steps b,.pv .nit b{font-size:25px}.pv figure h2,.pv .refs h2{font-size:33px}.pv .sec{font-size:29px}.pv .nit p{font-size:22px}.pv .nit strong{font-size:30px}.pv .big{font-size:27px}
 .pv .pv-tag,.pv figcaption,.pv .tiles small,.pv .sec em,.pv .hd em,.pv .ax em,.pv td:not(:first-child)::before{font-size:19px}
-.pv .refs ul{font-size:19px}.pv .cyc .n2{font-size:22px}.pv .cyc .n3{font-size:24px}.pv header p{font-size:24px}.pv .pv-by{font-size:19px}.pv .bar{grid-template-columns:12em 1fr}
+.pv .refs ul{font-size:19px}.pv .cyc .n2{font-size:22px}.pv .cyc .n3{font-size:24px}.pv header p{font-size:24px}
+/* 標題區文字不壓到右邊的插圖 */
+@media(min-width:960px){.pv article header>p,.pv article header h1{max-width:calc(100% + max(20px,50vw - 470px) - 540px)}}
+@media(min-width:621px) and (max-width:959px){.pv article header{background:linear-gradient(var(--h) 40%,#0000 58%),var(--im) 50% 100%/440px auto no-repeat var(--h);padding-bottom:300px}}.pv .pv-by{font-size:19px}.pv .bar{grid-template-columns:12em 1fr}
 /* 字變大後改成一欄，數字卡片放寬，避免擠成好幾行 */
 .pv .pv-grid{grid-template-columns:minmax(0,1fr)}.pv .tiles{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.pv .tiles b{font-size:38px;white-space:nowrap}
 @container(max-width:480px){.pv .tiles{grid-template-columns:1fr}}
