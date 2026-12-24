@@ -44,6 +44,15 @@ PRONOUN_FIX = {'papaya-mealybug': [
     ('<p>它可能原產於墨西哥', '<p>木瓜秀粉介殼蟲可能原產於墨西哥'),
     ('才正式命名。它在當地並不嚴重', '才正式命名。在原產地並不嚴重'),
 ]}
+PRONOUN_FIX['me'] = [   # 象耳豆根瘤線蟲：同樣不用「它」
+    ('這也是它在新地區擴散很快的原因之一', '這也是這種線蟲在新地區擴散很快的原因之一'),
+    ('會縮短它的世代時間', '會縮短世代時間'),
+    ('番茄的 Mi-1 對它無效。', '番茄的 Mi-1 擋不住象耳豆根瘤線蟲。'),
+    ('</p><p>它還能在其他多種抗性來源上繁殖', '</p><p>象耳豆根瘤線蟲還能在其他多種抗性來源上繁殖'),
+    ('當時它一度被當成南方根瘤線蟲', '當時這種線蟲一度被當成南方根瘤線蟲'),
+    ('同一篇也指出它能在帶抗性基因的品種上繁殖', '同一篇也指出這個族群能在帶抗性基因的品種上繁殖'),
+    ('<p>它的英文俗名成了 guava root-knot', '<p>英文俗名成了 guava root-knot'),
+]
 # Lai 2026-12-23：根瘤線蟲講的是整個屬，學名寫 Meloidogyne spp.
 SRC_FIX = [
     ('<h1>根瘤線蟲</h1><p><i>Meloidogyne incognita</i> 等六種（台灣紀錄）', '<h1>根瘤線蟲</h1><p><i>Meloidogyne</i> spp. 等六種（台灣紀錄）'),
@@ -56,7 +65,9 @@ HOLD = set()
 # （先前畫的陰門膜紋、蟲體圖留在 assets/pests-extra/root-knot-nematode/，新稿可再取用）
 SKIP = {'root-knot-nematode'}
 # Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
-COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg')}
+COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg'),
+                  # 七個字的書名會壓到葉片：原圖縮成 80% 貼在下方，上面留空給書名
+                  'meloidogyne-enterolobii': ('assets/pests-extra/meloidogyne-enterolobii/cover.jpg', 'cover-v2.jpg')}
 # Lai 2026-12-23：根瘤線蟲「怎麼認」後面加陰門膜紋（會陰花紋）辨識；文獻已讀全文核對
 def _a(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 _KAUR = _a('https://journals.flvc.org/nematropica/en/article/download/90798/87037', 'Kaur 2016')
