@@ -6,15 +6,64 @@ description: 植物病害與害蟲的辨識、發生條件與防治重點整理�
 {%- assign visual = site.pests | where: 'layout', 'pest-visual' | sort: 'order' -%}
 {%- if visual.size > 0 %}
 <link rel="stylesheet" href="{{ '/assets/pest-visual.css' | relative_url }}">
-<p class="pv-intro">每一篇都附上文獻來源，點書封進去看圖解：病徵對照、病害循環、防治效果與臺灣的情形。</p>
-<nav class="pv-shelf" aria-label="圖解文章">
+<style>
+#pv-idx [hidden]{display:none!important}
+.pv-idx-bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 26px;padding:14px 18px;border:1.5px solid #143f3833;border-radius:16px;background:#fbf8ef}
+.pv-idx-bar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pv-idx-bar .lab{font-size:14px;color:#4f6a63;margin-right:2px}
+.pv-idx-bar button{font:inherit;font-size:15px;line-height:1;padding:8px 14px;border:1.5px solid #143f3855;border-radius:999px;background:#fff;color:#143f38;cursor:pointer}
+.pv-idx-bar button small{font-size:12px;color:#4f6a63;margin-left:4px}
+.pv-idx-bar button[aria-pressed="true"]{background:#143f38;border-color:#143f38;color:#fff}
+.pv-idx-bar button[aria-pressed="true"] small{color:#d8e3d0}
+.pv-idx-bar .view{margin-left:auto}
+.pv-list{display:none;margin:0 0 40px;border-top:1.5px solid #143f3833}
+.pv-idx.list .pv-shelf{display:none}.pv-idx.list .pv-list{display:block}
+.pv-row{display:grid;grid-template-columns:minmax(8em,1fr) minmax(12em,1.6fr) 5em;gap:4px 18px;align-items:baseline;padding:14px 6px;border-bottom:1px solid #143f3826;color:#143f38;text-decoration:none!important;background-image:none!important}
+.pv-row:hover{background:#f3f1e6}
+.pv-row>*{grid-row:1}.pv-row b{grid-column:1}.pv-row i{grid-column:2}.pv-row .cat{grid-column:3}
+.pv-row b{font-size:19px}.pv-row i{color:#4f6a63}.pv-row span{font-size:14px;color:#4f6a63}
+.pv-row .cat{display:inline-block;justify-self:start;padding:2px 9px;border-radius:999px;background:#e8eddd;color:#143f38}
+.pv-row .cat.c-蟲害{background:#f8edcf}.pv-row .cat.c-線蟲{background:#efe1d6}
+.pv-empty{display:none;color:#4f6a63;margin:0 0 40px}
+@media(max-width:620px){
+  .pv-idx-bar{padding:12px;gap:10px}.pv-idx-bar .view{margin-left:0}
+  .pv-row{grid-template-columns:1fr auto;padding:12px 4px}
+  .pv-row .cat{grid-column:2}.pv-row i{grid-column:1/-1;grid-row:2}
+}
+</style>
+<p class="pv-intro">所有病蟲害都在這一頁，每一篇都附上文獻來源。可以用類別篩選，點進去看圖解：病徵對照、生活史或病害循環、防治效果與臺灣的情形。</p>
+{%- assign cats = '' | split: '' -%}{%- assign crops = '' | split: '' -%}
+{%- for p in visual %}{% assign cats = cats | push: p.category %}{% for c in p.crops %}{% assign crops = crops | push: c %}{% endfor %}{% endfor -%}
+{%- assign ucats = cats | uniq -%}{%- assign ucrops = crops | uniq | sort -%}
+<div class="pv-idx" id="pv-idx">
+<div class="pv-idx-bar" role="group" aria-label="篩選">
+  <div class="grp" data-key="cat"><span class="lab">類別</span><button type="button" data-v="" aria-pressed="true">全部<small>{{ visual.size }}</small></button>{% for c in ucats %}{% assign n = visual | where: 'category', c | size %}<button type="button" data-v="{{ c }}" aria-pressed="false">{{ c }}<small>{{ n }}</small></button>{% endfor %}</div>
+  <div class="grp view"><span class="lab">顯示</span><button type="button" data-view="shelf" aria-pressed="true">書封</button><button type="button" data-view="list" aria-pressed="false">清單</button></div>
+</div>
+<nav class="pv-shelf" aria-label="病蟲害（書封）">
   {%- for p in visual %}
-  <a class="pv-card" href="{{ p.url | relative_url }}">
+  <a class="pv-card" href="{{ p.url | relative_url }}" data-cat="{{ p.category }}" data-crops="|{{ p.crops | join: '|' }}|">
     <div class="pv-art"><div class="pv-book" style="--n:{{ p.title | size }}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div></div>
     <div class="pv-txt"><h2>{{ p.title }}</h2>{% assign ps = p.pathogen | split: '、' %}{% for x in ps %}<i>{{ x }}</i>{% endfor %}<p>{{ p.summary }}</p></div>
   </a>
   {%- endfor %}
 </nav>
+<nav class="pv-list" aria-label="病蟲害（清單）">
+  {%- for p in visual %}
+  <a class="pv-row" href="{{ p.url | relative_url }}" data-cat="{{ p.category }}" data-crops="|{{ p.crops | join: '|' }}|"><b>{{ p.title }}</b><span class="cat c-{{ p.category }}">{{ p.category }}</span><i>{{ p.pathogen }}</i></a>
+  {%- endfor %}
+</nav>
+<p class="pv-empty">這個組合目前還沒有文章。</p>
+</div>
+<script>
+(()=>{const box=document.getElementById('pv-idx'),f={cat:'',crop:''};
+const apply=()=>{let n=0;box.querySelectorAll('.pv-card,.pv-row').forEach(el=>{const ok=(!f.cat||el.dataset.cat===f.cat)&&(!f.crop||el.dataset.crops.includes('|'+f.crop+'|'));el.hidden=!ok;if(ok&&el.classList.contains('pv-row'))n++});box.querySelector('.pv-empty').style.display=n?'none':'block'};
+box.querySelectorAll('.grp[data-key]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f[g.dataset.key]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()}));
+const setView=v=>{box.classList.toggle('list',v==='list');box.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.view===v));try{localStorage.setItem('pv-view',v)}catch(e){}};
+box.querySelector('.view').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
+try{const v=localStorage.getItem('pv-view');if(v)setView(v)}catch(e){}
+})();
+</script>
 {%- endif %}
 {%- assign others = site.pests | where_exp: 'p', "p.layout != 'pest-visual'" -%}
 {%- if others.size > 0 %}
