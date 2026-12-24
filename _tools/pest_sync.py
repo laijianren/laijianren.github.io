@@ -57,6 +57,8 @@ PRONOUN_FIX['me'] = [   # 象耳豆根瘤線蟲：同樣不用「它」
 SRC_FIX = [
     # 交稿區寫給外部讀者的連結，放到網站上改回站內連結
     ('整理在植物診療師網站的<a href="https://laijianren.github.io/charts/#3" target="_blank" rel="noopener">', '整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">'),
+    ('請查<a href="https://laijianren.github.io/charts/">植物診療師網站的用藥圖表</a>', '請查<a href="{{ \'/charts/\' | relative_url }}">本站的用藥圖表</a>'),
+    ('（媒介：柑橘木蝨 Diaphorina citri）', '（媒介：柑橘木蝨 <i>Diaphorina citri</i>）'),
     ('<h1>根瘤線蟲</h1><p><i>Meloidogyne incognita</i> 等六種（台灣紀錄）', '<h1>根瘤線蟲</h1><p><i>Meloidogyne</i> spp. 等六種（台灣紀錄）'),
     ('<p><i>Meloidogyne incognita</i></p><b>根瘤線蟲</b>', '<p><i>Meloidogyne</i> spp.</p><b>根瘤線蟲</b>'),
     ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
