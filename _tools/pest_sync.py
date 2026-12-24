@@ -71,7 +71,9 @@ SKIP = {'root-knot-nematode'}
 # Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
 COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg'),
                   # 七個字的書名會壓到葉片：原圖縮成 80% 貼在下方，上面留空給書名
-                  'meloidogyne-enterolobii': ('assets/pests-extra/meloidogyne-enterolobii/cover.jpg', 'cover-v2.jpg')}
+                  'meloidogyne-enterolobii': ('assets/pests-extra/meloidogyne-enterolobii/cover.jpg', 'cover-v2.jpg'),
+                  # 書名會壓到最上面的葉尖：原圖縮成 86% 貼在下方
+                  'citrus-hlb': ('assets/pests-extra/citrus-hlb/cover.jpg', 'cover-v2.jpg')}
 # Lai 2026-12-23：根瘤線蟲「怎麼認」後面加陰門膜紋（會陰花紋）辨識；文獻已讀全文核對
 def _a(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 _KAUR = _a('https://journals.flvc.org/nematropica/en/article/download/90798/87037', 'Kaur 2016')
