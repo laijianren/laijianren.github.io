@@ -10,7 +10,7 @@
 @font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700.woff2?v=202612240847) format("woff2"); }
 @font-face { font-family: "Playfair Display"; font-weight: 900; font-display: swap; src: url(fonts/playfair-display-900.woff2?v=202612240847) format("woff2"); }
 @font-face { font-family: "UnifrakturMaguntia"; font-display: swap; src: url(fonts/unifraktur-maguntia.woff2?v=202612240847) format("woff2"); }
-:root {
+:root { color-scheme: light only;
   --paper: #f1ede2; --paper-2: #e7e1d1; --ink: #16130f; --ink-soft: #3f3a32; --muted: #6d665a;
   --red: #b0241b; --rule: #16130f; --hair: #b9b09c;
   --serif: "Noto Serif TC Sub", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
