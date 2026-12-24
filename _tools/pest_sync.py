@@ -57,6 +57,8 @@ PRONOUN_FIX['me'] = [   # 象耳豆根瘤線蟲：同樣不用「它」
 SRC_FIX = [
     # 交稿區寫給外部讀者的連結，放到網站上改回站內連結
     ('整理在植物診療師網站的<a href="https://laijianren.github.io/charts/#3" target="_blank" rel="noopener">', '整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">'),
+    ('請查<a href="https://laijianren.github.io/charts/">植物診療師網站的用藥圖表</a>', '請查<a href="{{ \'/charts/\' | relative_url }}">本站的用藥圖表</a>'),
+    ('（媒介：柑橘木蝨 Diaphorina citri）', '（媒介：柑橘木蝨 <i>Diaphorina citri</i>）'),
     ('<h1>根瘤線蟲</h1><p><i>Meloidogyne incognita</i> 等六種（台灣紀錄）', '<h1>根瘤線蟲</h1><p><i>Meloidogyne</i> spp. 等六種（台灣紀錄）'),
     ('<p><i>Meloidogyne incognita</i></p><b>根瘤線蟲</b>', '<p><i>Meloidogyne</i> spp.</p><b>根瘤線蟲</b>'),
     ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
@@ -69,7 +71,9 @@ SKIP = {'root-knot-nematode'}
 # Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
 COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg'),
                   # 七個字的書名會壓到葉片：原圖縮成 80% 貼在下方，上面留空給書名
-                  'meloidogyne-enterolobii': ('assets/pests-extra/meloidogyne-enterolobii/cover.jpg', 'cover-v2.jpg')}
+                  'meloidogyne-enterolobii': ('assets/pests-extra/meloidogyne-enterolobii/cover.jpg', 'cover-v2.jpg'),
+                  # 書名會壓到最上面的葉尖：原圖縮成 86% 貼在下方
+                  'citrus-hlb': ('assets/pests-extra/citrus-hlb/cover.jpg', 'cover-v2.jpg')}
 # Lai 2026-12-23：根瘤線蟲「怎麼認」後面加陰門膜紋（會陰花紋）辨識；文獻已讀全文核對
 def _a(u, t): return f'<a href="{u}" target="_blank" rel="noopener">{t}</a>'
 _KAUR = _a('https://journals.flvc.org/nematropica/en/article/download/90798/87037', 'Kaur 2016')
