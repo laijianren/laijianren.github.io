@@ -55,6 +55,8 @@ PRONOUN_FIX['me'] = [   # 象耳豆根瘤線蟲：同樣不用「它」
 ]
 # Lai 2026-12-23：根瘤線蟲講的是整個屬，學名寫 Meloidogyne spp.
 SRC_FIX = [
+    # 交稿區寫給外部讀者的連結，放到網站上改回站內連結
+    ('整理在植物診療師網站的<a href="https://laijianren.github.io/charts/#3" target="_blank" rel="noopener">', '整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">'),
     ('<h1>根瘤線蟲</h1><p><i>Meloidogyne incognita</i> 等六種（台灣紀錄）', '<h1>根瘤線蟲</h1><p><i>Meloidogyne</i> spp. 等六種（台灣紀錄）'),
     ('<p><i>Meloidogyne incognita</i></p><b>根瘤線蟲</b>', '<p><i>Meloidogyne</i> spp.</p><b>根瘤線蟲</b>'),
     ('<h2>根瘤線蟲</h2><i>Meloidogyne incognita</i>', '<h2>根瘤線蟲</h2><i>Meloidogyne spp.</i>'),
@@ -198,6 +200,8 @@ def strip(h): return re.sub(r'<[^>]+>', '', h).strip()
 def old_name_first(h):
     for new, old in OLD_NAME_FIRST.items():
         both = f'<i>{old}</i>（新名 <i>{new}</i>）'
+        h = re.sub(rf'<i lang="la">({re.escape(new)}|{re.escape(old)})</i>', r'<i>\1</i>', h)
+        h = h.replace(both, '\x01')   # 來源已經是「舊名（新名 …）」就保留，不要把新名也換掉
         h = h.replace(f'<i>{new}</i>（舊名 <i>{old}</i>）', '\x01')
         h = re.sub(rf'(</h1><p>)<i>{new}</i>', '\\1\x01', h)   # 文章標題下的學名列出兩個
         h = h.replace(f'<i>{new}</i>', f'<i>{old}</i>')       # 書封、卡片只放舊名
