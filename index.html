@@ -57,7 +57,7 @@ title: 頭版
       <div class="side-shelf">
       {%- for p in books limit: 4 %}
         <a class="side-book" href="{{ p.url | relative_url }}">
-          <div class="pv-book"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div>
+          <div class="pv-book" style="--n:{{ p.title | size }}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div>
         </a>
       {%- endfor %}
       </div>
