@@ -912,3 +912,6 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
 .side-book { color: var(--ink); }
 .side-book .pv-book { width: 100%; transition: transform .25s ease, box-shadow .25s ease; }
 .side-book:hover .pv-book { transform: translateY(-4px) rotate(-1deg); }
+/* 手機上書封標題變成淡色（Lai 2026-12-24）：鎖定淺色配色和墨綠字色 */
+.side-book .pv-book { color-scheme: light; }
+.side-book .pv-book p, .side-book .pv-book b { color: #143f38 !important; -webkit-text-fill-color: #143f38; }
