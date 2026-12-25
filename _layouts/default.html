@@ -37,31 +37,7 @@
     <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
     <pattern id="hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="2.4" stroke="#1a1712" stroke-width=".45"/></pattern>
   </svg>
-  <header class="masthead">
-    <div class="wrap">
-      <div class="mast-top">
-        <span id="today">{{ site.time | date: '%Y年%-m月%-d日' }}</span>
-        <script>(function(){var d=new Date();document.getElementById('today').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';})();</script>
-        <span class="mast-motto">{{ site.motto }}</span>
-        <span>{{ site.author }}</span>
-      </div>
-      <a class="mast-title" href="{{ '/' | relative_url }}">
-        <span class="mast-art left">{% include icon.html name='sprig' %}</span>
-        <span class="mast-name">{{ site.title }}</span>
-        <span class="mast-art right">{% include icon.html name='sprig' %}</span>
-      </a>
-      <p class="mast-latin">The Plant Doctor's Journal</p>
-      <nav>
-        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>頭版</a>
-        <a href="{{ '/cases/' | relative_url }}" {% if page.url contains '/cases/' %}class="active"{% endif %}>診斷案件</a>
-        <a href="{{ '/calendar/' | relative_url }}" {% if page.url contains '/calendar/' %}class="active"{% endif %}>田間月曆</a>
-        <a href="{{ '/pests/' | relative_url }}" {% if page.url contains '/pests/' %}class="active"{% endif %}>病蟲害知識</a>
-        <a href="{{ '/visits/' | relative_url }}" {% if page.url contains '/visits/' %}class="active"{% endif %}>參訪筆記</a>
-        <a href="{{ '/weekly/' | relative_url }}" {% if page.url contains '/weekly/' %}class="active"{% endif %}>全球疫情</a>
-        <a href="{{ '/charts/' | relative_url }}" {% if page.url contains '/charts/' %}class="active"{% endif %}>用藥圖表</a>
-      </nav>
-    </div>
-  </header>
+  {% include masthead.html %}
   <main class="wrap">
     {{ content }}
   </main>
