@@ -3,7 +3,8 @@
 
 用法：python3 -I _tools/weekly_mirror.py <下載好的 Artifact 資料夾> [版本號]
 資料夾內要有 index.html、issues/*.js、an/<日期>/*。
-- index.html 原樣複製，只加：網站圖示、回網站的小橫條、台灣/台東等→臺。
+- index.html 原樣複製，只加：網站圖示、網站報頭與選單（_includes/masthead-shadow.html）、台灣/台東等→臺。
+  檔案開頭加 Jekyll front matter，Artifact 內容包在 {% raw %} 裡不被 Liquid 改動。
 - issues/ 與 an/ 原樣複製（JS 內同樣改臺灣與縣市名）。
 - 舊的、Artifact 已經沒有的檔案會刪掉。
 """
@@ -22,17 +23,9 @@ HEAD = (
     '<meta property="og:title" content="植物病蟲害雙週報｜植物診療師">\n'
     '<meta property="og:url" content="https://laijianren.github.io/weekly/">\n'
 )
-BAR = '''<!-- 網站橫條（weekly_mirror.py 加的） -->
-<style>
-.pd-back{display:flex;justify-content:space-between;align-items:center;gap:12px;
-  max-width:980px;margin:0 auto;padding:10px 18px 0;font:15px/1.4 "Iansui","Cactus Classical Serif",serif;color:#5a4632}
-.pd-back a{color:#5a4632;text-decoration:none;border-bottom:1px dashed #a08868}
-.pd-back a:hover{color:#8a3b1f;border-color:#8a3b1f}
-.pd-back small{font-family:"IM Fell English",serif;font-style:italic;opacity:.75}
-@media print{.pd-back{display:none}}
-</style>
-<nav class="pd-back" aria-label="回植物診療師網站"><a href="/">← 回植物診療師網站</a><small>The Plant Doctor's Journal</small></nav>
-'''
+# 網站報頭＋選單（Jekyll include，放在 shadow DOM，樣式互不干擾）
+BAR = "{% endraw %}{% include masthead-shadow.html %}{% raw %}\n"
+FRONT = "---\nlayout: null\ntitle: 全球疫情\nsitemap: true\n---\n{% raw %}"
 VERTAG = f'<meta name="pd-weekly-version" content="{VER}">\n' if VER else ""
 
 TAI = re.compile(r"台(?=[灣東南中北立])")
@@ -43,10 +36,12 @@ def tai(s):
 
 def main():
     html = open(os.path.join(SRC, "index.html"), encoding="utf-8").read()
-    if "weekly_mirror.py" not in html:
-        html = html.replace("</head>", HEAD + VERTAG + "</head>", 1)
-        html = re.sub(r"<body([^>]*)>", lambda m: m.group(0) + "\n" + BAR, html, count=1)
+    if "{% raw %}" in html or "{% endraw %}" in html:
+        sys.exit("Artifact 內含 Liquid raw 標記，請人工處理")
     html = tai(html)
+    html = html.replace("</head>", HEAD + VERTAG + "</head>", 1)
+    html = re.sub(r"<body([^>]*)>", lambda m: m.group(0) + "\n" + BAR, html, count=1)
+    html = FRONT + html + "{% endraw %}\n"
     os.makedirs(DST, exist_ok=True)
     keep = {"index.html", "atlas"}
     for name in os.listdir(DST):
