@@ -42,7 +42,7 @@ description: 植物病害與害蟲的辨識、發生條件與防治重點整理�
 </div>
 <nav class="pv-shelf" aria-label="病蟲害（書封）">
   {%- for p in visual %}
-  <a class="pv-card" href="{{ p.url | relative_url }}" data-cat="{{ p.category }}" data-crops="|{{ p.crops | join: '|' }}|">
+  <a class="pv-card" href="{{ p.card_url | default: p.url | relative_url }}" data-cat="{{ p.category }}" data-crops="|{{ p.crops | join: '|' }}|">
     <div class="pv-art"><div class="pv-book" style="--n:{{ p.title | size }}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div></div>
     <div class="pv-txt"><h2>{{ p.title }}</h2>{% assign ps = p.pathogen | split: '、' %}{% for x in ps %}<i>{{ x }}</i>{% endfor %}<p>{{ p.summary }}</p></div>
   </a>
@@ -50,7 +50,7 @@ description: 植物病害與害蟲的辨識、發生條件與防治重點整理�
 </nav>
 <nav class="pv-list" aria-label="病蟲害（清單）">
   {%- for p in visual %}
-  <a class="pv-row" href="{{ p.url | relative_url }}" data-cat="{{ p.category }}" data-crops="|{{ p.crops | join: '|' }}|"><b>{{ p.title }}</b><span class="cat c-{{ p.category }}">{{ p.category }}</span><i>{{ p.pathogen }}</i></a>
+  <a class="pv-row" href="{{ p.card_url | default: p.url | relative_url }}" data-cat="{{ p.category }}" data-crops="|{{ p.crops | join: '|' }}|"><b>{{ p.title }}</b><span class="cat c-{{ p.category }}">{{ p.category }}</span><i>{{ p.pathogen }}</i></a>
   {%- endfor %}
 </nav>
 <p class="pv-empty">這個組合目前還沒有文章。</p>
@@ -72,7 +72,7 @@ try{const v=localStorage.getItem('pv-view');if(v)setView(v)}catch(e){}
 <h2>{{ g.name | default: '其他' }}</h2>
 <div class="cards">
   {% for p in g.items %}
-  <a class="card" href="{{ p.url | relative_url }}">
+  <a class="card" href="{{ p.card_url | default: p.url | relative_url }}">
     <h3>{{ p.title }}</h3>
     <p>{{ p.summary }}</p>
   </a>
