@@ -68,6 +68,9 @@ HOLD = set()
 # Lai 2026-12-23：「根瘤線蟲」總論不再上線，改由象耳豆根瘤線蟲、南方根瘤線蟲兩篇取代；來源裡就算還有也跳過
 # （先前畫的陰門膜紋、蟲體圖留在 assets/pests-extra/root-knot-nematode/，新稿可再取用）
 SKIP = {'root-knot-nematode'}
+# 有滿版卡片版的文章（Lai 2026-12-25）：卡片版放在 /pests/<slug>/（pests/<slug>/index.html，由 _tools/card_page.py 產生），
+# 交稿區匯入的完整文章改放 /pests/<slug>/full/，兩者互不覆蓋。
+CARD = {'meloidogyne-incognita'}
 # Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
 COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg'),
                   # 七個字的書名會壓到葉片：原圖縮成 80% 貼在下方，上面留空給書名
@@ -306,11 +309,14 @@ def main():
         art = re.sub(r'<p class="full">.*?</p>', '', art, flags=re.S)
         art = re.sub(r'<a[^>]*href="https://claude\.ai/[^"]*"[^>]*>(.*?)</a>', r'\1', art, flags=re.S)
         art = art.replace('</p></header>', '</p><p class="pv-by">植物診療師 Lai 整理・文獻圖解</p></header>', 1)
+        if slug in CARD:
+            art = art.replace('<p class="pv-by">', f'<p class="pv-by"><a href="{{{{ \'/pests/{slug}/\' | relative_url }}}}">改看滑動卡片版 →</a></p><p class="pv-by">', 1)
         for i, k in enumerate(KEEP_TAI): art = art.replace(k, f'\x00{i}\x00')
         art = art.replace('台', '臺')
         for i, k in enumerate(KEEP_TAI): art = art.replace(f'\x00{i}\x00', k)
         fm = ('---\nlayout: pest-visual\nsource: library\n'
-              + ('published: false\n' if aid in HOLD else '') +
+              + ('published: false\n' if aid in HOLD else '')
+              + (f'permalink: /pests/{slug}/full/\ncard_url: /pests/{slug}/\n' if slug in CARD else '') +
               f'order: {order}\n'
               f'title: {title}\ncategory: {cat}\npathogen: {"、".join(pathogens)}\ncrops: [{", ".join(crops)}]\n'
               f'summary: {summary.replace("台", "臺")}\ncover: {base}{cover}\ncover_sub: "{cover_sub}"\n'
