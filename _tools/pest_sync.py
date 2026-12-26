@@ -55,6 +55,8 @@ PRONOUN_FIX['me'] = [   # 象耳豆根瘤線蟲：同樣不用「它」
 ]
 # Lai 2026-12-23：根瘤線蟲講的是整個屬，學名寫 Meloidogyne spp.
 SRC_FIX = [
+    # 芒果畸形病：Britz 2002 的 fabinet PDF 已失效，改用 DOI（Crossref 核對為 Britz et al. 2002, Mycologia 94(4)）
+    ('https://www.fabinet.up.ac.za/publication/pdfs/372-2002_britz_steenkamp_coutinho_wingfield_marasas_wingfield_mycologia.pdf', 'https://doi.org/10.1080/15572536.2003.11833199'),
     # 交稿區寫給外部讀者的連結，放到網站上改回站內連結
     ('整理在植物診療師網站的<a href="https://laijianren.github.io/charts/#3" target="_blank" rel="noopener">', '整理在本站的<a href="{{ \'/charts/#3\' | relative_url }}">'),
     ('請查<a href="https://laijianren.github.io/charts/">植物診療師網站的用藥圖表</a>', '請查<a href="{{ \'/charts/\' | relative_url }}">本站的用藥圖表</a>'),
