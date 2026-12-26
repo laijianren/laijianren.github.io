@@ -1,15 +1,15 @@
 /* 報紙＋手繪版畫風格 */
 /* 字型：自己放的精簡版（只含網站用到的字，見 _tools/make_fonts.py）；缺字時才向 Google Fonts 補 */
-@font-face { font-family: "Noto Serif TC Sub"; font-weight: 400; font-display: swap; src: url(fonts/noto-serif-tc-400.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Noto Serif TC Sub"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-tc-600.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Noto Serif TC Sub"; font-weight: 900; font-display: swap; src: url(fonts/noto-serif-tc-900.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Cactus Classical Serif Sub"; font-display: swap; src: url(fonts/cactus-classical-serif.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Iansui Sub"; font-display: swap; src: url(fonts/iansui.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/playfair-display-400i.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700i.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "Playfair Display"; font-weight: 900; font-display: swap; src: url(fonts/playfair-display-900.woff2?v=202612251601) format("woff2"); }
-@font-face { font-family: "UnifrakturMaguntia"; font-display: swap; src: url(fonts/unifraktur-maguntia.woff2?v=202612251601) format("woff2"); }
+@font-face { font-family: "Noto Serif TC Sub"; font-weight: 400; font-display: swap; src: url(fonts/noto-serif-tc-400.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Noto Serif TC Sub"; font-weight: 600; font-display: swap; src: url(fonts/noto-serif-tc-600.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Noto Serif TC Sub"; font-weight: 900; font-display: swap; src: url(fonts/noto-serif-tc-900.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Cactus Classical Serif Sub"; font-display: swap; src: url(fonts/cactus-classical-serif.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Iansui Sub"; font-display: swap; src: url(fonts/iansui.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/playfair-display-400i.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700i.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 700; font-display: swap; src: url(fonts/playfair-display-700.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-weight: 900; font-display: swap; src: url(fonts/playfair-display-900.woff2?v=202612261320) format("woff2"); }
+@font-face { font-family: "UnifrakturMaguntia"; font-display: swap; src: url(fonts/unifraktur-maguntia.woff2?v=202612261320) format("woff2"); }
 :root { color-scheme: light only;
   --paper: #f1ede2; --paper-2: #e7e1d1; --ink: #16130f; --ink-soft: #3f3a32; --muted: #6d665a;
   --red: #b0241b; --rule: #16130f; --hair: #b9b09c;
