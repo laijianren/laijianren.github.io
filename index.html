@@ -67,14 +67,14 @@ title: 頭版
     {% assign gw = site.data.global_weekly %}
     {% if gw %}
     <section class="side-block global-weekly">
-      <h2 class="section-label">全球疫情週報</h2>
+      <h2 class="section-label">全球病蟲害疫情</h2>
       <p class="kicker">{{ gw.issue }}・{{ gw.date }}</p>
       {%- assign wk1 = site.data.weekly_issues.issues | first -%}{%- assign wkimg = wk1.items | first -%}
-      {%- if wkimg.img and wk1.issue == gw.issue %}<a class="wk-art" href="{{ '/weekly/' | relative_url }}" aria-label="全球疫情週報">{% include wk-media.html it=wkimg %}</a>{% endif %}
+      {%- if wkimg.img and wk1.issue == gw.issue %}<a class="wk-art" href="{{ '/weekly/' | relative_url }}" aria-label="全球病蟲害疫情">{% include wk-media.html it=wkimg %}</a>{% endif %}
       <ul class="dispatch wire">
         {% for it in gw.items %}<li><a href="{{ '/weekly/' | relative_url }}"><b>{{ it.region }}</b>　{{ it.title }}{% if it.sci %}（<em>{{ it.sci }}</em>）{% endif %}</a></li>{% endfor %}
       </ul>
-      <p class="more"><a href="{{ '/weekly/' | relative_url }}">全部週報與往期 →</a></p>
+      <p class="more"><a href="{{ '/weekly/' | relative_url }}">看全部各期 →</a></p>
     </section>
     {% endif %}
     <section class="side-block">

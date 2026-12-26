@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把「全球植物病蟲害週報」頁面整理成網站資料。
+"""把「全球病蟲害疫情」頁面整理成網站資料。
 
 用法：python3 -I _tools/weekly_sync.py <週報 index.html> <週報 img 資料夾>
 產生：_data/weekly_issues.yml（各期重點）與 assets/weekly/<日期>/NN.webp（插圖；動圖轉成 NN.mp4 小影片，另附 NN.jpg 靜態圖）。
@@ -107,7 +107,7 @@ for part in re.split(r'<div class="issue" id="', s)[1:]:
     items.sort(key=lambda x: x['no'])
     issues.append({'issue': num, 'date': d, 'id': iid, 'highlights': hl, 'items': items})
 
-head = '# 全球植物病蟲害週報各期重點（新到舊），由 _tools/weekly_sync.py 產生。全文在 url 的週報頁，網址加 #期別 id 可直接開該期\n'
+head = '# 全球病蟲害疫情各期重點（新到舊），由 _tools/weekly_sync.py 產生。全文在 url 的週報頁，網址加 #期別 id 可直接開該期\n'
 body = yaml.safe_dump({'url': 'https://claude.ai/artifact/F4giETFJzRxQeqP952t59R', 'issues': issues},
                       allow_unicode=True, sort_keys=False, width=1000)
 open('_data/weekly_issues.yml', 'w', encoding='utf-8').write(head + body)
