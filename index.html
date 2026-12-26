@@ -35,7 +35,8 @@ title: 頭版
         // 依「第幾週」輪流挑一張，同一週大家看到的都一樣
         var d = new Date(), week = Math.floor((d - new Date(2026, 0, 5)) / 6048e5);
         var p = list[((week * 37) % list.length + list.length) % list.length];
-        var im = f.querySelector('img'); if (p.thumb) im.srcset = p.thumb + ' 1x, ' + p.src + ' 2x'; im.src = p.src;  // 一般螢幕用縮圖、高解析螢幕用原圖 f.querySelector('img').alt = p.cap.replace(/<[^>]+>/g, '');
+        var im = f.querySelector('img'); if (p.thumb) im.srcset = p.thumb + ' 1x, ' + p.src + ' 2x'; im.src = p.src;  // 一般螢幕用縮圖、高解析螢幕用原圖
+        im.alt = p.cap.replace(/<[^>]+>/g, '');
         f.querySelector('.week-link').href = p.url;
         f.querySelector('.week-cap').innerHTML = p.cap;
         f.querySelector('.week-src').textContent = '　出自〈' + p.title + '〉' + (p.loc ? '・' + p.loc.split('、')[0] : '');
@@ -56,7 +57,7 @@ title: 頭版
       <link rel="stylesheet" href="{{ '/assets/pest-visual.css' | relative_url }}">
       <div class="side-shelf">
       {%- for p in books limit: 4 %}
-        <a class="side-book" href="{{ p.card_url | default: p.url | relative_url }}">
+        <a class="side-book" href="{{ p.card_url | default: p.url | relative_url }}" aria-label="{{ p.title }}">
           <div class="pv-book" style="--n:{{ p.title | size }}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"><div aria-hidden="true"><p>{{ p.cover_sub }}</p><b>{{ p.title }}</b></div></div>
         </a>
       {%- endfor %}

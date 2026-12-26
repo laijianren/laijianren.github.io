@@ -158,6 +158,8 @@
 
   items.forEach(function (it, i) {
     it.el.addEventListener('click', function (e) { e.preventDefault(); open(i); });
+    if (it.el.tagName === 'IMG') { it.el.tabIndex = 0; it.el.setAttribute('role', 'button'); }
+    it.el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
     it.el.style.cursor = 'zoom-in';
   });
   box.querySelector('.lb-close').onclick = close;

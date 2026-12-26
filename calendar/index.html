@@ -4,7 +4,7 @@ description: 依月份整理田間診斷與參訪紀錄，看每個月常見的�
 ---
 <p class="kicker">Calendarium・田間月曆</p>
 <h1>田間月曆</h1>
-<p class="dek">依每篇紀錄的日期，整理一年十二個月在田間看到的病蟲害。想知道這個月該注意什麼，從這裡開始。</p>
+<p class="dek">把歷年的診斷與參訪紀錄依月份彙整（不分年份），看每個月田間常見的病蟲害。想知道這個月該注意什麼，從這裡開始。</p>
 {%- assign docs = site.cases | concat: site.visits | sort: 'date' -%}
 <div class="cal">
 {%- for m in (1..12) -%}

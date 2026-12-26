@@ -10,5 +10,6 @@ layout: default
     {% if page.location %}<div><dt>地點</dt><dd>{{ page.location }}</dd></div>{% endif %}
     {% if page.topics %}<div><dt>主題</dt><dd>{{ page.topics }}</dd></div>{% endif %}
   </dl>
-  <div class="entry-body">{% include entry-body.html html=content %}</div>
+  {%- capture body %}{% include entry-body.html html=content %}{% endcapture %}
+  <div class="entry-body">{{ body | replace_first: 'loading="lazy"', 'loading="eager" fetchpriority="high"' }}</div>
 </article>

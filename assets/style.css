@@ -11,7 +11,7 @@
 @font-face { font-family: "Playfair Display"; font-weight: 900; font-display: swap; src: url(fonts/playfair-display-900.woff2?v=202612261320) format("woff2"); }
 @font-face { font-family: "UnifrakturMaguntia"; font-display: swap; src: url(fonts/unifraktur-maguntia.woff2?v=202612261320) format("woff2"); }
 :root { color-scheme: light only;
-  --paper: #f1ede2; --paper-2: #e7e1d1; --ink: #16130f; --ink-soft: #3f3a32; --muted: #6d665a;
+  --paper: #f1ede2; --paper-2: #e7e1d1; --ink: #16130f; --ink-soft: #3f3a32; --muted: #5e5749;
   --red: #b0241b; --rule: #16130f; --hair: #b9b09c;
   --serif: "Noto Serif TC Sub", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --text: "Cactus Classical Serif Sub", "Cactus Classical Serif", "Noto Serif TC Sub", "Noto Serif TC", "Songti TC", serif;
@@ -144,12 +144,12 @@ img { max-width: 100%; height: auto; }
 .foot-name { font-weight: 900; font-size: 1.4rem; letter-spacing: .3em; color: var(--ink); margin-bottom: 4px !important; }
 
 /* ===== 動畫 ===== */
-.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1); }
 .js .reveal.in { opacity: 1; transform: none; }
 svg.ink.drawing path, svg.ink.drawing circle, svg.ink.drawing ellipse, svg.ink.drawing rect { transition: stroke-dashoffset 1.4s cubic-bezier(.4,.1,.2,1), fill-opacity 1.2s ease .9s; }
 svg.ink.slow path, svg.ink.slow circle, svg.ink.slow ellipse, svg.ink.slow rect { transition-duration: 2.4s, 1.2s; }
-.js .mast-name { animation: inkIn 1.2s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes inkIn { from { opacity: 0; letter-spacing: .4em; filter: blur(4px); } }
+.js .mast-name { animation: inkIn .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes inkIn { from { opacity: 0; letter-spacing: .12em; } }
 .js .headline { animation: rise 1s cubic-bezier(.2,.7,.2,1) .2s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 
@@ -915,3 +915,6 @@ main a.wk-card, main a.wk-art { text-decoration: none !important; }
 /* 手機上書封標題變成淡色（Lai 2026-12-24）：鎖定淺色配色和墨綠字色 */
 .side-book .pv-book { color-scheme: light; }
 .side-book .pv-book p, .side-book .pv-book b { color: #143f38 !important; -webkit-text-fill-color: #143f38; }
+
+/* 測試報告 2026-12：照片載入前先顯示淡淡的紙紋底，不像破圖 */
+.photo img, .case-thumb img, .wall-item img { background: repeating-linear-gradient(135deg, var(--paper-2) 0 10px, #ebe5d6 10px 20px); }
