@@ -72,7 +72,7 @@ HOLD = set()
 SKIP = {'root-knot-nematode'}
 # 有滿版卡片版的文章（Lai 2026-12-25）：卡片版放在 /pests/<slug>/（pests/<slug>/index.html，由 _tools/card_page.py 產生），
 # 交稿區匯入的完整文章改放 /pests/<slug>/full/，兩者互不覆蓋。
-CARD = {'meloidogyne-incognita'}
+CARD = {'meloidogyne-incognita', 'meloidogyne-enterolobii'}
 # Lai 2026-12-23：原書封的木瓜樹不像真的，改用重畫的版本（_tools/draw_papaya_cover.py）
 COVER_OVERRIDE = {'papaya-mealybug': ('assets/pests-extra/papaya-mealybug/cover.jpg', 'cover-v2.jpg'),
                   # 七個字的書名會壓到葉片：原圖縮成 80% 貼在下方，上面留空給書名
