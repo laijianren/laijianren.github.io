@@ -1,17 +1,17 @@
 # 全球病蟲害疫情（Lai 另一個專案）最新一期重點，每期更新這裡即可
 url: https://claude.ai/artifact/F4giETFJzRxQeqP952t59R
-issue: 第 9 期
-date: 2026/12/14
+issue: 第 10 期
+date: 2026/12/28
 items:
   - region: 臺灣
-    title: 雲林銀葉粉蝨密度上升，臺南場籲番茄防粉蝨、預防黃化捲葉病毒病
-    sci: Bemisia tabaci
+    title: 彰化伸港洋蔥遇炭疽病減產七成，納入颱風救助
+    sci: Colletotrichum spp.
   - region: 日本
-    title: 桃紅頸天牛 4 個月擴及長野 12 市町村，縣府目標 2028 年度根除
-    sci: Aromia bungii
+    title: 愛知縣迷你番茄驗出類病毒 CLVd，日本首見
+    sci: Pospiviroid latenscolumneae
   - region: 臺灣
-    title: 中國新增臺東鳳梨釋迦果園註冊，檢疫條件未變、粉介殼蟲仍須零檢出
-    sci: Planococcus minor
-  - region: 臺灣
-    title: 冷熱乾溼交替，臺南場籲防蔥蒜類病害，青蔥洋蔥出現捲葉型炭疽病
-    sci: Colletotrichum siamense
+    title: 日本進口梨穗驗出病毒，防檢署籲梨農剪除
+    sci: Foveavirus mali
+  - region: 德國
+    title: 德國飛蝨傳病擴大，馬鈴薯受害逾 9.5 萬公頃
+    sci: Pentastiridius leporinus

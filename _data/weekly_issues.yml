@@ -1,6 +1,94 @@
-# 全球植物病蟲害週報各期重點（新到舊），由 _tools/weekly_sync.py 產生。全文在 url 的週報頁，網址加 #期別 id 可直接開該期
+# 全球病蟲害疫情各期重點（新到舊），由 _tools/weekly_sync.py 產生。全文在 url 的週報頁，網址加 #期別 id 可直接開該期
 url: https://claude.ai/artifact/F4giETFJzRxQeqP952t59R
 issues:
+- issue: 第 10 期
+  date: 2026/12/28
+  id: i2026-12-28
+  highlights:
+  - 彰化伸港洋蔥受暖冬與炭疽病夾擊，部分田區減產七成，損失已納入颱風救助。
+  - 日本進口梨穗驗出蘋果莖痘斑病毒，防檢署追回封存，已嫁接的梨農要剪除；進口抽驗箱數也從 10 箱加倍到 20 箱。
+  - 阿里山茶區為保護麻雀，茶改場建議停用 10 種對鳥類高毒的農藥。
+  items:
+  - 'no': 1
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 彰化伸港洋蔥遇炭疽病減產七成，納入颱風救助
+    sci: Colletotrichum spp.
+    img: /assets/weekly/2026-12-28/01.webp
+  - 'no': 2
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 日本
+    title: 愛知縣迷你番茄驗出類病毒 CLVd，日本首見
+    sci: Pospiviroid latenscolumneae
+    img: /assets/weekly/2026-12-28/02.webp
+  - 'no': 3
+    cat: 臺灣與東亞重點
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 日本進口梨穗驗出病毒，防檢署籲梨農剪除
+    sci: Foveavirus mali
+    img: /assets/weekly/2026-12-28/03.webp
+  - 'no': 4
+    cat: 病蟲害疫情
+    cont:
+    - 歐洲
+    region: 德國
+    title: 德國飛蝨傳病擴大，馬鈴薯受害逾 9.5 萬公頃
+    sci: Pentastiridius leporinus
+    img: /assets/weekly/2026-12-28/04.webp
+  - 'no': 5
+    cat: 病蟲害疫情
+    cont: []
+    region: 美國（加州）
+    title: 聖地牙哥郡商業柑橘園首見黃龍病，檢疫區擴大
+    sci: Diaphorina citri
+    img: /assets/weekly/2026-12-28/05.webp
+  - 'no': 6
+    cat: 檢疫與政策
+    cont:
+    - 歐洲
+    - 亞洲
+    region: 歐盟／臺灣
+    title: 歐盟同意臺灣鳳梨釋迦經蒸熱處理輸入
+    sci: Bactrocera dorsalis
+    img: /assets/weekly/2026-12-28/06.webp
+  - 'no': 7
+    cat: 農藥與防治資材
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 國產甜菜夜蛾病毒農藥通過登記審查，防治率九成
+    sci: Spodoptera exigua
+    img: /assets/weekly/2026-12-28/07.webp
+  - 'no': 8
+    cat: 農藥與防治資材
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 阿里山茶區護山麻雀，茶改場建議停用 10 種農藥
+    sci: Passer cinnamomeus
+    img: /assets/weekly/2026-12-28/08.webp
+  - 'no': 9
+    cat: 農藥與防治資材
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 日本草莓 2 批驗出違規農藥，退運銷毀
+    sci: Fragaria × ananassa
+    img: /assets/weekly/2026-12-28/09.webp
+  - 'no': 10
+    cat: 研究進展
+    cont:
+    - 亞洲
+    region: 臺灣
+    title: 臺大重新鑑定四作物盤多毛孢類真菌，發現 1 新種
+    sci: Pestalotiopsis alliispathulata
+    img: /assets/weekly/2026-12-28/10.webp
 - issue: 第 9 期
   date: 2026/12/14
   id: i2026-12-14

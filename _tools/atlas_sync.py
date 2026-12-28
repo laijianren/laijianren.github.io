@@ -50,7 +50,7 @@ if not m:
     for date, ks in sorted(by_date.items(), reverse=True):
         iid = 'i' + date
         part = s.split(f'<div class="issue" id="{iid}"', 1)[1]
-        rng = re.search(r'涵蓋期間\s*([^｜<]+)', part)
+        rng = re.search(r'涵蓋期間\s*([^｜<]+)', part) or re.match(r'[^>]*data-period="([^"]+)"', part)
         keys = []
         for k in sorted(ks):
             S = spec[k]; no = k[11:]
@@ -71,7 +71,8 @@ if not m:
         if keys:
             out_issues = [i for i in out_issues if i['id'] != iid]
             out_issues.insert(0, {'id': iid, 'issue': opts[iid].split('｜')[0].strip(),
-                                  'range': rng.group(1).strip() if rng else opts[iid].split('｜')[1].strip(), 'keys': keys})
+                                  'range': rng.group(1).strip() if rng else (opts[iid].split('｜')[1].strip() if '｜' in opts[iid] else date.replace('-', '/')),
+                                  'keys': keys})
     out_issues.sort(key=lambda i: i['id'], reverse=True)
     json.dump({'issues': out_issues, 'items': items}, open('_data/atlas.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(out_issues), '期', len(items), '張')

@@ -5,7 +5,7 @@
 資料夾內要有 index.html、issues/*.js、an/<日期>/*。
 - index.html 原樣複製，只加：網站圖示、網站報頭與選單（_includes/masthead-shadow.html）、台灣/台東等→臺、舊名稱→「全球病蟲害疫情」。
   檔案開頭加 Jekyll front matter，Artifact 內容包在 {% raw %} 裡不被 Liquid 改動。
-- issues/ 與 an/ 原樣複製（JS 內同樣改臺灣與縣市名）。
+- issues/、an/、live/ 原樣複製（issues 的 JS 內同樣改臺灣與縣市名）。
 - 舊的、Artifact 已經沒有的檔案會刪掉。
 """
 import os, re, shutil, sys
@@ -43,6 +43,9 @@ def rename(s):
         s = s.replace(o, NAME)
     return s
 
+# 子資料夾：issues/ 各期內容、an/ 插圖、live/ 第 11 期起的程式動畫
+SUBS = ("issues", "an", "live")
+
 def main():
     html = open(os.path.join(SRC, "index.html"), encoding="utf-8").read()
     if "{% raw %}" in html or "{% endraw %}" in html:
@@ -54,20 +57,22 @@ def main():
     os.makedirs(DST, exist_ok=True)
     keep = {"index.html", "atlas"}
     for name in os.listdir(DST):
-        if name not in keep and name not in ("issues", "an"):
+        if name not in keep and name not in SUBS:
             p = os.path.join(DST, name)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     open(os.path.join(DST, "index.html"), "w", encoding="utf-8").write(html)
-    for sub in ("issues", "an"):
+    for sub in SUBS:
         s, d = os.path.join(SRC, sub), os.path.join(DST, sub)
         if os.path.isdir(d):
             shutil.rmtree(d)
+        if not os.path.isdir(s):
+            continue
         for dp, _, fs in os.walk(s):
             for f in fs:
                 rel = os.path.relpath(os.path.join(dp, f), s)
                 out = os.path.join(d, rel)
                 os.makedirs(os.path.dirname(out), exist_ok=True)
-                if f.endswith(".js"):
+                if f.endswith(".js") and sub == "issues":
                     open(out, "w", encoding="utf-8").write(tai(open(os.path.join(dp, f), encoding="utf-8").read()))
                 else:
                     shutil.copy(os.path.join(dp, f), out)

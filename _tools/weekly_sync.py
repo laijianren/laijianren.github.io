@@ -71,11 +71,17 @@ for part in re.split(r'<div class="issue" id="', s)[1:]:
         if iid in OLD:
             issues.append(OLD[iid])
         continue
-    num, d = [x.strip() for x in opts[iid].split('｜')]
+    if '｜' in opts[iid]:
+        num, d = [x.strip() for x in opts[iid].split('｜')]
+    else:  # 第 10 期起選單只寫期數，日期從 id 來
+        num, d = opts[iid].strip(), date.replace('-', '/')
     hl = [italic(clean(x)) for x in re.findall(r'<li>(.*?)</li>', part.split('</ol>')[0], re.S)]
     items = []
-    for sec in re.split(r'<section class="sec"><h2>', part)[1:]:
-        cat = clean(sec[:sec.index('<small>')])
+    secs = re.split(r'<section class="sec"><h2>', part)[1:]
+    if not secs:  # 第 10 期起全文分段改成 <h3 class="psec">分類</h3>
+        secs = re.split(r'<h3 class="psec">', part)[1:]
+    for sec in secs:
+        cat = clean(re.split(r'<small>|</h3>|</h2>', sec, maxsplit=1)[0])
         for a in re.split(r'<article id="', sec)[1:]:
             no = int(a[:a.index('"')].rsplit('-', 1)[1])
             tag = clean(re.search(r'<div class="tag">(.*?)</div>', a, re.S).group(1)).split('　')[0]
@@ -88,6 +94,7 @@ for part in re.split(r'<div class="issue" id="', s)[1:]:
                 m = re.search(r'<div class="kw"><div>.*?<i>(.*?)</i>', a, re.S)
                 sci = clean(m.group(1)) if m else ''
             sci = re.sub(r'\s*等$', '', sci)
+            sci = re.split(r'\s+(?:on|in|and|from|with)\s+|,', sci)[0].strip()  # 第 10 期起帶寄主說明，只留學名
             it = {'no': no, 'cat': cat, 'cont': cont, 'region': region, 'title': title}
             if sci:
                 it['sci'] = sci
