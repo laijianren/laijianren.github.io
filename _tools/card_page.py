@@ -30,6 +30,11 @@ def main():
     head, refs = (html[:i], html[i:]) if i > 0 else (html, '')
     html = head.replace('台', '臺') + refs
 
+    # 圖裡（SVG <text>）的學名縮寫如「F. mangiferae」改斜體（學名一律斜體）
+    html = re.sub(r'(<text\b[^>]*>)([^<]*)(</text>)',
+                  lambda m: m.group(1) + re.sub(r'\b([A-Z]\. [a-z]{3,})\b', r'<tspan font-style="italic">\1</tspan>', m.group(2)) + m.group(3),
+                  html)
+
     title = re.search(r'<title>(.*?)</title>', html).group(1)
     name = re.sub(r'（.*?）', '', title).strip()
     html = html.replace(f'<title>{title}</title>', f'<title>{name}｜植物診療師</title>', 1)
