@@ -141,6 +141,8 @@ tbody tr:hover { background: rgba(22,19,15,.04); }
 img { max-width: 100%; height: auto; }
 .site-footer { border-top: 3px solid var(--rule); padding: 16px 0 30px; text-align: center; color: var(--muted); font-size: .85rem; }
 .site-footer p { margin: 0; }
+.site-footer .visits { margin-top: 6px; font-size: .8rem; letter-spacing: .05em; }
+.site-footer .visits b { font-weight: inherit; color: var(--ink); }
 .foot-name { font-weight: 900; font-size: 1.4rem; letter-spacing: .3em; color: var(--ink); margin-bottom: 4px !important; }
 
 /* ===== 動畫 ===== */

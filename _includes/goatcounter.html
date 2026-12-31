@@ -1,0 +1,20 @@
+{%- comment -%}
+瀏覽人次：GoatCounter（Lai 2026-12-31 選用，帳號 laijianren，統計頁 https://laijianren.goatcounter.com）。
+每頁都記一次；頁尾若有 #pd-visits，就顯示全站累計人次（要在 GoatCounter 設定勾選 Allow adding visitor counts）。
+本機預覽（localhost）不記錄。
+{%- endcomment -%}
+<script data-goatcounter="https://laijianren.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var el = document.getElementById('pd-visits');
+  if (!el || !window.fetch) return;
+  fetch('https://laijianren.goatcounter.com/counter/TOTAL.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.count) return;
+      el.textContent = d.count;
+      el.closest('.visits').hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>

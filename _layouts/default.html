@@ -45,7 +45,9 @@
     <div class="wrap">
       <p class="foot-name">{{ site.title }}</p>
       <p>© {{ 'now' | date: '%Y' }} {{ site.author }}・用藥資訊請以<a href="https://pesticide.aphia.gov.tw/" target="_blank" rel="noopener">農藥資訊服務網</a>公告為準</p>
+      <p class="visits" hidden>本站累計瀏覽 <b id="pd-visits"></b> 人次</p>
     </div>
   </footer>
+  {% include goatcounter.html %}
 </body>
 </html>
